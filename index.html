@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vergi ve Beyanname Etkileşimli Eğitim Kitabı</title>
+<style>
+:root{
+  --bg:#eef4ff;--panel:#fff;--ink:#0f172a;--muted:#64748b;--line:#dbe5f0;
+  --blue:#2563eb;--blue2:#1d4ed8;--green:#16a34a;--red:#dc2626;--amber:#f59e0b;
+  --purple:#7c3aed;--cyan:#0891b2;--soft:#f8fafc;--dark:#0f172a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Segoe UI,Arial,sans-serif;color:var(--ink);font-size:14px;line-height:1.55}
+button,input,select{font:inherit}
+.header{background:linear-gradient(135deg,#0f172a,#1e40af,#7c3aed);color:#fff;padding:18px 20px;position:sticky;top:0;z-index:20;box-shadow:0 8px 22px rgba(15,23,42,.2)}
+.header-inner{max-width:1400px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-badge{width:54px;height:54px;border-radius:16px;background:white;color:#1e40af;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+h1{margin:0;font-size:22px}
+.header p{margin:3px 0 0;color:#dbeafe}
+.progress-wrap{min-width:230px}
+.progress-label{font-size:12px;font-weight:800;text-align:right;margin-bottom:5px}
+.progress{height:10px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:#22c55e;transition:.25s}
+
+.app{max-width:1400px;margin:auto;padding:14px;display:grid;grid-template-columns:290px 1fr;gap:14px}
+.sidebar{background:white;border:1px solid var(--line);border-radius:18px;padding:12px;align-self:start;position:sticky;top:96px;box-shadow:0 8px 18px rgba(15,23,42,.07)}
+.navbtn{width:100%;border:1px solid #e2e8f0;background:#f8fafc;color:#0f172a;border-radius:12px;padding:10px;text-align:left;font-weight:900;margin-bottom:7px;cursor:pointer}
+.navbtn.active{background:#1e40af;color:#fff}
+.quick{margin-top:12px;padding:10px;border:1px dashed #cbd5e1;border-radius:14px;background:#f8fafc;color:#334155;font-size:13px}
+.main{min-width:0}
+.section{display:none}.section.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 8px 18px rgba(15,23,42,.07)}
+.badge{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;font-weight:900;font-size:12px;text-transform:uppercase;margin-bottom:10px}
+.b-blue{background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd}.b-green{background:#dcfce7;color:#166534;border:1px solid #86efac}.b-amber{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}.b-purple{background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd}.b-cyan{background:#cffafe;color:#155e75;border:1px solid #67e8f9}
+h2{margin:0 0 10px;font-size:24px;color:#0f172a}
+h3{margin:14px 0 8px;color:#1e3a8a}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info{background:#f8fafc;border:1px solid #e2e8f0;border-left:5px solid var(--blue);border-radius:14px;padding:12px}
+.formula{background:#1e1b4b;color:white;border-radius:14px;padding:12px;font-family:Consolas,monospace;font-weight:900;margin:8px 0}
+.table-wrap{overflow:auto;border:1px solid #cbd5e1;border-radius:14px}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{border-bottom:1px solid #e2e8f0;padding:9px;text-align:left}
+th{background:#f1f5f9;color:#334155;font-weight:900}
+.num{text-align:right;font-family:Consolas,monospace;font-weight:900}
+
+.exercise{border:1px solid #cbd5e1;border-radius:16px;padding:14px;margin:12px 0;background:#fff}
+.exercise.done{border-color:#86efac;background:#f0fdf4}
+.ex-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+.ex-title{font-weight:900;color:#1e3a8a}
+.ex-topic{font-size:12px;color:#64748b;font-weight:800}
+.ex-q{font-weight:700;margin:8px 0}
+.ex-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:10px;padding:9px 11px;font-weight:900;cursor:pointer}
+.btn-blue{background:var(--blue);color:#fff}.btn-green{background:var(--green);color:#fff}.btn-amber{background:var(--amber);color:#fff}.btn-purple{background:var(--purple);color:#fff}.btn-dark{background:var(--dark);color:#fff}.btn-light{background:#fff;border:1px solid #cbd5e1;color:#0f172a}
+.reveal{display:none;margin-top:10px;padding:10px;border-radius:12px}
+.hint{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
+.answer{background:#ecfdf5;border:1px solid #86efac;color:#166534}
+.work{background:#eff6ff;border:1px solid #93c5fd;color:#1e40af}
+.fill{display:grid;grid-template-columns:1fr 150px;gap:8px;align-items:center;margin:6px 0}
+.fill input{padding:8px;border:1px solid #cbd5e1;border-radius:10px;text-align:right;font-family:Consolas,monospace;font-weight:900}
+.result{font-weight:900;margin-top:8px}
+.ok{color:#166534}.err{color:#991b1b}
+
+.module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.module-card{border:1px solid #cbd5e1;border-radius:16px;padding:14px;background:#f8fafc}
+.module-card h3{margin:0 0 6px;color:#312e81}
+.module-card p{margin:0 0 10px;color:#475569}
+.module-card a{display:inline-block;text-decoration:none;background:#4f46e5;color:white;padding:9px 12px;border-radius:10px;font-weight:900;margin:3px}
+
+.quiz-options{display:grid;gap:7px;margin-top:8px}
+.quiz-options button{text-align:left;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a}
+.quiz-options button.correct{background:#dcfce7;border-color:#86efac;color:#166534}
+.quiz-options button.wrong{background:#fee2e2;border-color:#fecaca;color:#991b1b}
+
+.footer-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.sidebar{position:static}.grid3,.grid2,.module-grid{grid-template-columns:1fr}.header-inner{flex-direction:column;align-items:flex-start}.progress-wrap{width:100%}}
+@media print{.header,.sidebar,.ex-actions,.footer-tools{display:none!important}.app{display:block}.section{display:block!important}.card{box-shadow:none;page-break-inside:avoid}}
+
+.timeline{display:grid;gap:10px;margin:12px 0}
+.tline{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:start;background:#f8fafc;border:1px solid #dbe5f0;border-radius:14px;padding:10px}
+.tdate{font-weight:900;color:#1d4ed8;background:#dbeafe;border:1px solid #93c5fd;border-radius:10px;text-align:center;padding:8px}
+.tinfo b{color:#0f172a}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.compare-card{border:1px solid #cbd5e1;border-radius:16px;padding:12px;background:#fff}
+.compare-card h3{margin-top:0}
+.warning-box{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:14px;padding:12px;margin:12px 0}
+.steps{counter-reset:step;display:grid;gap:8px;margin:12px 0}
+.step{counter-increment:step;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px 10px 10px 48px;position:relative}
+.step:before{content:counter(step);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+@media(max-width:800px){.compare{grid-template-columns:1fr}.tline{grid-template-columns:1fr}}
+
+
+.calendar-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.calendar-card{background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:12px}
+.calendar-card h3{margin:0 0 8px;color:#1e3a8a}
+.calendar-card ul{margin:0;padding-left:18px}
+.flow-box{background:#eef2ff;border:1px solid #c7d2fe;border-radius:16px;padding:14px;margin:12px 0}
+.flow-step{background:white;border:1px solid #dbe5f0;border-radius:12px;padding:10px;margin:8px 0}
+
+
+.deadline-box{
+  background:#f8fafc;
+  border:1px solid #cbd5e1;
+  border-left:6px solid #2563eb;
+  border-radius:16px;
+  padding:14px;
+  margin:14px 0;
+}
+.deadline-box h3{
+  margin:0 0 10px;
+  color:#1e3a8a;
+}
+.deadline-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:8px;
+}
+.deadline-table td,.deadline-table th{
+  border:1px solid #dbe5f0;
+  padding:8px;
+}
+.deadline-table th{
+  background:#e0e7ff;
+  color:#312e81;
+}
+.note-mini{
+  margin-top:8px;
+  font-size:13px;
+  color:#475569;
+}
+
+
+.module-status{
+  margin-top:8px;
+  padding:8px 10px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:800;
+}
+.module-status.ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.module-status.warn{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
+.module-card a{margin-right:6px;margin-top:4px}
+
+
+.ebeyan-box{
+  background:#f0f9ff;
+  border:1px solid #7dd3fc;
+  border-left:6px solid #0284c7;
+  border-radius:16px;
+  padding:14px;
+  margin:14px 0;
+}
+.ebeyan-box h3{
+  margin:0 0 10px;
+  color:#075985;
+}
+.ebeyan-steps{
+  counter-reset:ebeyan;
+  display:grid;
+  gap:8px;
+}
+.ebeyan-step{
+  counter-increment:ebeyan;
+  background:#fff;
+  border:1px solid #bae6fd;
+  border-radius:12px;
+  padding:9px 10px 9px 44px;
+  position:relative;
+}
+.ebeyan-step:before{
+  content:counter(ebeyan);
+  position:absolute;
+  left:10px;
+  top:9px;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:#0284c7;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+}
+.ebeyan-mini{
+  margin-top:10px;
+  background:#ecfeff;
+  border:1px dashed #67e8f9;
+  color:#155e75;
+  border-radius:12px;
+  padding:10px;
+  font-size:13px;
+}
+
+
+.code-tag{
+  display:inline-block;
+  background:#1e293b;
+  color:#fff;
+  border-radius:8px;
+  padding:2px 8px;
+  margin:2px 4px 2px 0;
+  font-size:12px;
+  font-family:Consolas,monospace;
+  font-weight:800;
+}
+
+
+.flow-diagram{display:grid;gap:10px;margin:12px 0}
+.flow-item{background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;padding:12px}
+.mistake{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:10px;margin:8px 0}
+.gib-step{background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:10px;margin:8px 0}
+
+
+.salary-box{
+  background:#f0fdf4;
+  border:1px solid #86efac;
+  border-left:6px solid #16a34a;
+  border-radius:16px;
+  padding:14px;
+  margin:14px 0;
+}
+.salary-box h3{
+  margin:0 0 10px;
+  color:#166534;
+}
+.compare-salary{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+@media(max-width:800px){
+  .compare-salary{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-badge">VB</div>
+      <div>
+        <h1>Vergi ve Beyanname Etkileşimli Eğitim Kitabı</h1>
+        <p>Temel vergi bilgisi, yönlendirmeli alıştırmalar ve beyanname modülleri</p>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label" id="progressText">Tamamlanan alıştırma: 0 / 0</div>
+      <div class="progress"><span id="progressBar"></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <button class="navbtn active" onclick="showSection('giris',this)">🏠 Giriş ve Kavramlar</button>
+    <button class="navbtn" onclick="showSection('vergi',this)">📘 Vergi Sistemi</button>
+    <button class="navbtn" onclick="showSection('kdv',this)">🧾 KDV</button>
+    <button class="navbtn" onclick="showSection('muhtasar',this)">👥 Muhtasar</button>
+    <button class="navbtn" onclick="showSection('kurumlar',this)">🏢 Kurumlar Vergisi</button>
+    <button class="navbtn" onclick="showSection('gelir',this)">👤 Gelir Vergisi</button>
+    <button class="navbtn" onclick="showSection('gecici',this)">📅 Geçici Vergi</button>
+    <button class="navbtn" onclick="showSection('sozluk',this)">📖 Vergi Sözlüğü ve Mini Test</button>
+    <button class="navbtn" onclick="showSection('damga',this)">📑 Damga Vergisi</button>
+    <button class="navbtn" onclick="showSection('gib',this)">🖥️ GİB ve e-Beyanname</button>
+    <button class="navbtn" onclick="showSection('tahakkuk',this)">🧾 Tahakkuk Fişi</button>
+    <button class="navbtn" onclick="showSection('baglanti',this)">🔗 Beyanname-Muhasebe</button>
+    <button class="navbtn" onclick="showSection('hatalar',this)">⚠️ Sık Yapılan Hatalar</button>
+    <button class="navbtn" onclick="showSection('alistirmalar',this)">✍️ Yönlendirmeli Alıştırmalar</button>
+    <button class="navbtn" onclick="showSection('beyanname',this)">💻 Beyanname Modülleri</button>
+    <button class="navbtn" onclick="showSection('test',this)">✅ Genel Test</button>
+    <div class="quick">
+      <b>Kullanım önerisi:</b><br>
+      Her konuda önce açıklamayı okuyun, sonra “İpucu” ile düşünün, en son “Cevabı Göster” ile kontrol edin.
+    </div>
+  </aside>
+
+  <main class="main">
+    <section id="giris" class="section active">
+      <div class="card">
+        <span class="badge b-blue">Başlangıç</span>
+        <h2>Vergi ve Beyannameyi Neden Öğreniyoruz?</h2>
+        <p>Vergi, devletin kamu hizmetlerini sürdürebilmesi için kişilerden ve işletmelerden kanunla aldığı ekonomik değerdir. Beyanname ise bu vergilerin devlete bildirildiği resmi formdur.</p>
+        <div class="grid3">
+          <div class="info"><b>Vergi</b><br>Zorunlu, kanuni ve karşılıksız kamu geliridir.</div>
+          <div class="info"><b>Beyanname</b><br>Mükellefin vergi bilgilerini devlete bildirdiği formdur.</div>
+          <div class="info"><b>Muhasebe Bağlantısı</b><br>Beyanname verileri mizan, hesaplar ve kayıtlar üzerinden hazırlanır.</div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge b-purple">4T Süreci</span>
+        <h2>Vergilendirme Süreci</h2>
+        <div class="formula">Tarh → Tebliğ → Tahakkuk → Tahsil</div>
+        <p><b>Tarh:</b> Verginin hesaplanmasıdır. <b>Tebliğ:</b> Mükellefe bildirilmesidir. <b>Tahakkuk:</b> Ödenebilir hale gelmesidir. <b>Tahsil:</b> Ödenmesidir.</p>
+      </div>
+    </section>
+
+    <section id="vergi" class="section">
+      <div class="card">
+        <span class="badge b-green">Temel Bilgi</span>
+        <h2>Verginin Konusu ve Türleri</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Vergi Grubu</th><th>Soru</th><th>Örnekler</th></tr></thead>
+            <tbody>
+              <tr><td>Gelir</td><td>Ne kadar kazandın?</td><td>Gelir Vergisi, Kurumlar Vergisi</td></tr>
+              <tr><td>Harcama</td><td>Ne satın aldın?</td><td>KDV, ÖTV</td></tr>
+              <tr><td>Servet</td><td>Neye sahipsin?</td><td>MTV, Emlak Vergisi</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div id="ex-vergi"></div>
+    </section>
+
+    <section id="kdv" class="section">
+      <div class="card">
+        <span class="badge b-amber">KDV</span>
+        <h2>KDV Mantığı</h2>
+        <p>KDV’de işletme alışlarda KDV öder, satışlarda KDV tahsil eder. Alış KDV’si 191, satış KDV’si 391 hesaplarında izlenir.</p>
+        <div class="formula">Ödenecek KDV = 391 Hesaplanan KDV - 191 İndirilecek KDV</div>
+        <div class="formula">191 > 391 ise sonuç: 190 Devreden KDV</div>
+      </div>
+      
+<div class="deadline-box">
+  <h3>📅 KDV Beyannamesi Verme ve Ödeme Süresi</h3>
+  <table class="deadline-table">
+    <tr><th>Beyanname</th><th>Verme Süresi</th><th>Ödeme Süresi</th></tr>
+    <tr>
+      <td>KDV Beyannamesi</td>
+      <td>Vergilendirme dönemini takip eden ayın 28 inci günü saat 23.59’a kadar verilir.</td>
+      <td>Beyanname verme süresi içinde ödenir.</td>
+    </tr>
+  </table>
+  <div class="note-mini">
+    Öğrenci için kolay ezber: <b>KDV → takip eden ayın 28’i</b>
+  </div>
+</div>
+
+
+<div class="ebeyan-box">
+  <h3>💻 KDV Beyannamesi - e-Beyanname Doldurma Aşamaları</h3>
+  <div class="ebeyan-steps">
+    <div class="ebeyan-step"><b>Dönemi seç:</b> <span class='code-tag'>Vergilendirme Dönemi</span> alanına ait olduğu ay/yıl girilir.</div><div class="ebeyan-step"><b>Satış matrahlarını gir:</b> <span class='code-tag'>Matrah</span> ve <span class='code-tag'>Hesaplanan KDV</span> alanlarına satış tutarları yazılır.</div><div class="ebeyan-step"><b>Hesaplanan KDV’yi kontrol et:</b> Satışlardan doğan 391 Hesaplanan KDV bilgileri girilir.</div><div class="ebeyan-step"><b>İndirilecek KDV’yi gir:</b> <span class='code-tag'>191</span> İndirilecek KDV toplamı ilgili alana yazılır.</div><div class="ebeyan-step"><b>Mahsup sonucunu kontrol et:</b> 391 büyükse ödenecek KDV, 191 büyükse devreden KDV oluşur.</div><div class="ebeyan-step"><b>Onaylamadan önce kontrol et:</b> Matrah, KDV tutarı ve devreden/ödenecek sonuçları karşılaştırılır.</div>
+  </div>
+  <div class="ebeyan-mini"><b>Öğrenci Notu:</b> KDV’de ana mantık 191 ve 391 hesaplarını doğru okumaktır.</div>
+</div>
+
+<div id="ex-kdv"></div>
+    </section>
+
+    <section id="muhtasar" class="section">
+      <div class="card">
+        <span class="badge b-cyan">Muhtasar</span>
+        <h2>Stopaj ve Muhtasar Beyanname</h2>
+        <p>Muhtasar beyanname, kesinti yoluyla alınan vergilerin devlete bildirildiği beyannamedir. Örneğin ücret stopajı veya SMMM hizmet stopajı muhtasar beyannameye girer.</p>
+        <div class="formula">Stopaj = Brüt Tutar × Stopaj Oranı</div>
+        <div class="info">SMMM ödemesinde genellikle brüt hizmet bedeli, KDV ve stopaj birlikte düşünülür.</div>
+      </div>
+      
+<div class="deadline-box">
+  <h3>📅 Muhtasar ve Prim Hizmet Beyannamesi Süresi</h3>
+  <table class="deadline-table">
+    <tr><th>Beyanname</th><th>Verme Süresi</th><th>Ödeme Süresi</th></tr>
+    <tr>
+      <td>Aylık Muhtasar ve Prim Hizmet</td>
+      <td>İzleyen ayın 26 ncı günü saat 23.59’a kadar verilir.</td>
+      <td>Beyanname verme süresi içinde ödenir.</td>
+    </tr>
+    <tr>
+      <td>3 Aylık Muhtasar</td>
+      <td>3 aylık dönemi izleyen ayın 26 ncı günü saat 23.59’a kadar verilir.</td>
+      <td>Beyanname verme süresi içinde ödenir.</td>
+    </tr>
+  </table>
+  <div class="note-mini">
+    Öğrenci için kolay ezber: <b>Muhtasar → takip eden ayın 26’sı</b>
+  </div>
+</div>
+
+
+<div class="ebeyan-box">
+  <h3>💻 Muhtasar ve Prim Hizmet Beyannamesi - e-Beyanname Doldurma Aşamaları</h3>
+  <div class="ebeyan-steps">
+    <div class="ebeyan-step"><b>Beyan dönemini seç:</b> Aylık veya üç aylık dönem belirlenir.</div><div class="ebeyan-step"><b>Kesinti türünü seç:</b> <span class='code-tag'>Ödemeler ve Tevkifatlar</span> bölümünden uygun stopaj türü seçilir.</div><div class="ebeyan-step"><b>Brüt tutarı yaz:</b> <span class='code-tag'>Matrah</span> alanına brüt ödeme tutarı girilir.</div><div class="ebeyan-step"><b>Stopaj oranını uygula:</b> <span class='code-tag'>Vergi Kesintisi Oranı</span> alanına stopaj oranı girilir.</div><div class="ebeyan-step"><b>360 hesabı ile kontrol et:</b> Muhasebede ödenecek vergi olarak izlenen tutarla karşılaştırılır.</div><div class="ebeyan-step"><b>Beyanname sonucunu kontrol et:</b> Ödenecek stopaj toplamı incelenir.</div>
+  </div>
+  <div class="ebeyan-mini"><b>Öğrenci Notu:</b> Muhtasarda öğrencinin odaklanacağı nokta: brüt tutar, stopaj oranı ve 360 hesabıdır.</div>
+</div>
+
+
+<div class="salary-box">
+<h3>👥 Asgari Ücret ve Diğer Ücret Gelirleri</h3>
+
+<p>Muhtasar ve Prim Hizmet Beyannamesinde ücret stopajları önemli yer tutar. Öğrencilerin özellikle <b>asgari ücret istisnası</b> ile diğer ücret gelirleri arasındaki farkı anlaması gerekir.</p>
+
+<div class="compare-salary">
+
+<div class="info">
+<b>Asgari Ücret Geliri</b><br><br>
+
+• Asgari ücrete isabet eden gelir vergisi kısmı istisnadır.<br>
+• Damga vergisinde de asgari ücret kadar istisna uygulanır.<br>
+• Bordroda “Gelir Vergisi İstisna Tutarı” ve “Damga Vergisi İstisna Tutarı” görülür.<br>
+• Muhtasar beyannamede ücret bilgileri yer alır ancak istisna tutarları dikkate alınır.
+</div>
+
+<div class="info">
+<b>Asgari Ücret Üzerindeki Ücretler</b><br><br>
+
+• Brüt ücretin asgari ücreti aşan kısmı normal vergi tarifesine göre vergilendirilir.<br>
+• Stopaj hesabı brüt ücret üzerinden yapılır.<br>
+• SGK, işsizlik primi ve gelir vergisi matrahı dikkate alınır.<br>
+• Muhtasar beyannamede ücret stopajı olarak bildirilir.
+</div>
+
+</div>
+
+<div class="formula">
+Brüt Ücret → SGK Kesintileri → Gelir Vergisi Matrahı → Gelir Vergisi → Asgari Ücret İstisnası → Net Ücret
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Bordro Unsuru</th>
+<th>Muhtasar ile İlişkisi</th>
+<th>Mantık</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brüt Ücret</td>
+<td>Ücret Matrahı</td>
+<td>Vergi hesaplamasının başlangıcıdır.</td>
+</tr>
+
+<tr>
+<td>Gelir Vergisi</td>
+<td>Stopaj</td>
+<td>Muhtasar beyannamede bildirilir.</td>
+</tr>
+
+<tr>
+<td>Asgari Ücret İstisnası</td>
+<td>İstisna</td>
+<td>Vergiden düşülen kısımdır.</td>
+</tr>
+
+<tr>
+<td>Damga Vergisi İstisnası</td>
+<td>Damga Vergisi</td>
+<td>Asgari ücret kadar istisna uygulanır.</td>
+</tr>
+
+<tr>
+<td>Net Ücret</td>
+<td>Personele Ödeme</td>
+<td>Çalışana ödenecek tutardır.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="warning-box">
+<b>Öğrencilerin En Çok Karıştırdığı Nokta:</b><br>
+Asgari ücret “vergisiz ücret” değildir. Asgari ücret kadar olan gelir vergisi kısmına istisna uygulanır.
+</div>
+
+<div class="ebeyan-box">
+<h3>💻 Muhtasar Beyannamede Ücret Bölümü Nasıl Doldurulur?</h3>
+
+<div class="ebeyan-steps">
+
+<div class="ebeyan-step">
+<b>Brüt ücretler belirlenir:</b> Personelin bordro brüt ücretleri hesaplanır.
+</div>
+
+<div class="ebeyan-step">
+<b>Gelir vergisi matrahı bulunur:</b> SGK ve işsizlik primi düşülür.
+</div>
+
+<div class="ebeyan-step">
+<b>Asgari ücret istisnası uygulanır:</b> İstisna tutarı gelir vergisinden düşülür.
+</div>
+
+<div class="ebeyan-step">
+<b>Stopaj tutarı hesaplanır:</b> Kalan gelir vergisi stopaj olarak belirlenir.
+</div>
+
+<div class="ebeyan-step">
+<b>Muhtasar beyannamede ücret satırları doldurulur:</b> Ücret matrahı ve stopaj bilgileri girilir.
+</div>
+
+<div class="ebeyan-step">
+<b>360 Ödenecek Vergi hesabı ile kontrol yapılır:</b> Beyanname ile muhasebe kayıtları karşılaştırılır.
+</div>
+
+</div>
+
+<div class="ebeyan-mini">
+<b>Öğrenci Notu:</b> Muhtasar beyannamede ücretler “brüt ücret → matrah → stopaj → istisna” mantığıyla düşünülmelidir.
+</div>
+</div>
+
+</div>
+
+
+<div class="card">
+<span class="badge b-purple">Muhtasar Kodları</span>
+<h2>Muhtasar Beyannamede Kullanılan Kodlar</h2>
+
+<p>Muhtasar ve Prim Hizmet Beyannamesinde ücret, kira, serbest meslek ve diğer stopaj türleri belirli kodlarla sisteme girilir. Öğrencilerin en azından temel kod mantığını bilmesi gerekir.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Ödeme Türü</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+<td><span class="code-tag">011</span></td>
+<td>Ücret Ödemeleri</td>
+<td>Personel ücret stopajları için kullanılır.</td>
+</tr>
+
+<tr>
+<td><span class="code-tag">021</span></td>
+<td>Serbest Meslek Ödemeleri</td>
+<td>SMMM, avukat, danışman vb. serbest meslek ödemeleri.</td>
+</tr>
+
+<tr>
+<td><span class="code-tag">041</span></td>
+<td>Kira Ödemeleri</td>
+<td>İşyeri kira stopajları için kullanılır.</td>
+</tr>
+
+<tr>
+<td><span class="code-tag">061</span></td>
+<td>Çiftçilere Yapılan Ödemeler</td>
+<td>Zirai ürün ve hizmet ödemeleri.</td>
+</tr>
+
+<tr>
+<td><span class="code-tag">091</span></td>
+<td>Yıllara Yaygın İnşaat Hakedişleri</td>
+<td>Hakediş ödemeleri stopajı.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<div class="info">
+<b>Öğrenci İçin Mantık:</b><br>
+Muhtasar beyannamede önce ödeme türü belirlenir, sonra ilgili kod seçilir ve matrah ile stopaj bilgileri girilir.
+</div>
+
+<div class="ebeyan-box">
+<h3>💻 Muhtasar Kodları Sisteme Nasıl Girilir?</h3>
+
+<div class="ebeyan-steps">
+
+<div class="ebeyan-step">
+<b>Ödeme türü seçilir:</b> Ücret, kira, serbest meslek vb.
+</div>
+
+<div class="ebeyan-step">
+<b>Kod seçilir:</b> Örneğin ücret için <span class="code-tag">011</span> seçilir.
+</div>
+
+<div class="ebeyan-step">
+<b>Matrah girilir:</b> Brüt ödeme tutarı yazılır.
+</div>
+
+<div class="ebeyan-step">
+<b>Stopaj oranı uygulanır:</b> Sistem vergi kesintisini hesaplar.
+</div>
+
+<div class="ebeyan-step">
+<b>360 hesabı ile kontrol yapılır:</b> Muhasebe kayıtları ile beyannamenin uyumu incelenir.
+</div>
+
+</div>
+
+<div class="ebeyan-mini">
+<b>Öğrenci Notu:</b> Kod seçimi yanlış yapılırsa stopaj türü de yanlış beyan edilmiş olur.
+</div>
+</div>
+
+<div class="warning-box">
+<b>Sık Yapılan Hata:</b><br>
+Ücret stopajı yerine serbest meslek kodu seçmek veya kira stopajını yanlış kodla bildirmek.
+</div>
+
+</div>
+
+<div id="ex-muhtasar"></div>
+    </section>
+
+    <section id="kurumlar" class="section">
+      <div class="card">
+        <span class="badge b-purple">Kurumlar Vergisi</span>
+        <h2>Ticari Kârdan Mali Kâra</h2>
+        <p>Kurumlar vergisinde muhasebedeki ticari kâr, vergi kanunlarına göre düzeltilerek matrah bulunur.</p>
+        <div class="formula">Matrah = Ticari Kâr + KKEG - İstisnalar - Geçmiş Yıl Zararları - İndirimler</div>
+        <div class="formula">Hesaplanan Kurumlar Vergisi = Matrah × %25</div>
+      </div>
+      
+<div class="deadline-box">
+  <h3>📅 Kurumlar Vergisi Beyannamesi Süresi</h3>
+  <table class="deadline-table">
+    <tr><th>Verme Süresi</th><th>Ödeme Süresi</th></tr>
+    <tr>
+      <td>Hesap döneminin kapandığı ayı izleyen 4 üncü ayın birinci gününden son günü saat 23.59’a kadar verilir.</td>
+      <td>Beyanname verme süresi içinde ödenir.</td>
+    </tr>
+  </table>
+
+  <div class="note-mini">
+    Öğrenci için kolay ezber: <b>Yıl kapanır → 4. ayda kurumlar vergisi beyannamesi verilir.</b>
+  </div>
+</div>
+
+
+<div class="ebeyan-box">
+  <h3>💻 Kurumlar Vergisi Beyannamesi - e-Beyanname Doldurma Aşamaları</h3>
+  <div class="ebeyan-steps">
+    <div class="ebeyan-step"><b>Ticari bilanço kârını gir:</b> <span class='code-tag'>Ticari Bilanço Kârı</span> satırına 690/692 hesaplarından bulunan tutar yazılır.</div><div class="ebeyan-step"><b>KKEG tutarını ekle:</b> <span class='code-tag'>KKEG</span> alanına trafik cezası vb. giderler yazılır.</div><div class="ebeyan-step"><b>İstisna ve indirimleri düş:</b> <span class='code-tag'>İstisna ve İndirimler</span> bölümüne uygun tutarlar girilir.</div><div class="ebeyan-step"><b>Geçmiş yıl zararlarını düş:</b> <span class='code-tag'>Geçmiş Yıl Zararları</span> satırı doldurulur.</div><div class="ebeyan-step"><b>Kurumlar vergisi matrahını bul:</b> Mali kâr hesaplanır.</div><div class="ebeyan-step"><b>Hesaplanan vergiyi bul:</b> Matrah üzerinden kurumlar vergisi hesaplanır.</div><div class="ebeyan-step"><b>Geçici vergi ve kesintileri mahsup et:</b> <span class='code-tag'>371</span> ve <span class='code-tag'>193</span> mahsup alanları doldurulur.</div><div class="ebeyan-step"><b>Ödenecek veya iade sonucunu kontrol et:</b> Sonuç satırları incelenir.</div>
+  </div>
+  <div class="ebeyan-mini"><b>Öğrenci Notu:</b> Kurumlar vergisinde amaç ticari kârı vergi kanunlarına göre mali kâra dönüştürmektir.</div>
+</div>
+
+<div id="ex-kurumlar"></div>
+    </section>
+
+    
+    <section id="gelir" class="section">
+      <div class="card">
+        <span class="badge b-green">Gelir Vergisi</span>
+        <h2>1001A Gelir Vergisi Beyannamesi Mantığı</h2>
+        <p><b>Gelir vergisi</b>, gerçek kişilerin bir takvim yılı içinde elde ettiği gelirler üzerinden hesaplanan vergidir. Öğrenciler için en önemli ayrım şudur: <b>şirket kârı kurumlar vergisine</b>, <b>şahısların geliri gelir vergisine</b> girer.</p>
+
+        <div class="compare">
+          <div class="compare-card">
+            <h3>Gelir Vergisi Kimler İçindir?</h3>
+            <p>Gerçek kişiler içindir. Örneğin şahıs işletmesi sahibi, serbest meslek erbabı, kira geliri elde eden kişi veya ticari kazanç sahibi.</p>
+          </div>
+          <div class="compare-card">
+            <h3>Kurumlar Vergisinden Farkı</h3>
+            <p>Kurumlar vergisi şirketler içindir ve genellikle sabit oranlıdır. Gelir vergisi gerçek kişiler içindir ve artan oranlı tarife mantığı vardır.</p>
+          </div>
+        </div>
+
+        <div class="formula">Gelir Vergisi Matrahı = Gelirler - Giderler - İndirimler</div>
+        <div class="formula">Ödenecek / İade = Hesaplanan Gelir Vergisi - Mahsup Edilecek Vergiler</div>
+
+        <div class="warning-box">
+          <b>Öğrencilerin sık karıştırdığı nokta:</b><br>
+          Gelir vergisi matrahı her zaman “gelirin tamamı” değildir. Önce gelirden giderler ve indirimler düşülür, sonra kalan tutar üzerinden vergi hesaplanır.
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-blue">Dönem ve Takvim</span>
+        <h2>Gelir Vergisi Beyanname Dönemleri</h2>
+        <p>Gelir vergisinde temel dönem çoğunlukla <b>takvim yılıdır</b>. Yani 1 Ocak – 31 Aralık arasındaki gelirler toplanır ve izleyen yıl beyan edilir.</p>
+
+        <div class="timeline">
+          <div class="tline">
+            <div class="tdate">1 Ocak</div>
+            <div class="tinfo"><b>Vergi dönemi başlar.</b><br>Gelirler ve giderler yıl boyunca kaydedilir.</div>
+          </div>
+          <div class="tline">
+            <div class="tdate">31 Aralık</div>
+            <div class="tinfo"><b>Vergi dönemi biter.</b><br>Yıllık gelir, gider, indirim ve mahsuplar belirlenir.</div>
+          </div>
+          <div class="tline">
+            <div class="tdate">Mart Ayı</div>
+            <div class="tinfo"><b>Yıllık Gelir Vergisi Beyannamesi verilir.</b><br>Öğrenci için pratik bilgi: Bir önceki yılın gelirleri, ertesi yıl mart ayında beyan edilir.</div>
+          </div>
+          <div class="tline">
+            <div class="tdate">Mart / Temmuz</div>
+            <div class="tinfo"><b>Ödeme taksitleri yapılır.</b><br>Genel uygulamada yıllık gelir vergisi iki taksitte ödenir: mart ve temmuz.</div>
+          </div>
+        </div>
+
+        <div class="info"><b>Örnek:</b> 2026 yılında elde edilen gelirler, 2027 yılının mart ayında yıllık gelir vergisi beyannamesi ile beyan edilir.</div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-purple">Adım Adım</span>
+        <h2>Gelir Vergisi Beyannamesi Nasıl Düşünülür?</h2>
+        <div class="steps">
+          <div class="step"><b>Gelirleri belirle:</b> ticari kazanç, serbest meslek kazancı, kira geliri gibi gelir unsurlarını ayır.</div>
+          <div class="step"><b>Giderleri düş:</b> kazançla ilgili kabul edilen giderleri indir.</div>
+          <div class="step"><b>İndirimleri kontrol et:</b> bağış, eğitim, sağlık, sigorta gibi indirimleri değerlendir.</div>
+          <div class="step"><b>Matrahı bul:</b> verginin hesaplanacağı tutarı belirle.</div>
+          <div class="step"><b>Vergiyi hesapla:</b> gelir vergisi tarifesine göre hesaplama yap.</div>
+          <div class="step"><b>Mahsupları düş:</b> yıl içinde kesinti yoluyla ödenmiş vergiler varsa düş.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-amber">Örnek</span>
+        <h2>Basit Gelir Vergisi Örneği</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Açıklama</th><th class="num">Tutar</th></tr></thead>
+            <tbody>
+              <tr><td>Ticari kazanç</td><td class="num">400.000</td></tr>
+              <tr><td>İndirilecek gider</td><td class="num">50.000</td></tr>
+              <tr><td>Gelir vergisi matrahı</td><td class="num">350.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Bu örnekte öğrenci önce matrahı bulur. Sonra gelir vergisi tarifesine göre hesaplanan vergiyi belirler.</p>
+      </div>
+
+      
+<div class="deadline-box">
+  <h3>📅 Yıllık Gelir Vergisi Beyannamesi Süresi</h3>
+  <table class="deadline-table">
+    <tr><th>Verme Süresi</th><th>Ödeme Süresi</th></tr>
+    <tr>
+      <td>İzleyen yılın Mart ayı başından itibaren Mart ayının son günü saat 23.59’a kadar verilir.</td>
+      <td>
+        1. Taksit Mart ayı sonuna kadar<br>
+        2. Taksit Temmuz ayı sonuna kadar ödenir.
+      </td>
+    </tr>
+  </table>
+  <div class="note-mini">
+    Örnek: 2026 gelirleri → 2027 Mart ayında beyan edilir.
+  </div>
+</div>
+
+
+<div class="ebeyan-box">
+  <h3>💻 Gelir Vergisi Beyannamesi - e-Beyanname Doldurma Aşamaları</h3>
+  <div class="ebeyan-steps">
+    <div class="ebeyan-step"><b>Gelir türünü belirle:</b> <span class='code-tag'>Ticari Kazanç</span>, <span class='code-tag'>MSİ</span>, <span class='code-tag'>GMSİ</span> gibi gelir türleri seçilir.</div><div class="ebeyan-step"><b>Gelir tutarlarını gir:</b> <span class='code-tag'>Hasılat</span> ve <span class='code-tag'>Kazanç</span> alanlarına yıllık gelirler yazılır.</div><div class="ebeyan-step"><b>Gider ve indirimleri gir:</b> <span class='code-tag'>İndirilecek Giderler</span> ve <span class='code-tag'>Diğer İndirimler</span> alanları doldurulur.</div><div class="ebeyan-step"><b>Matrahı kontrol et:</b> Gelirlerden gider ve indirimler düşülerek matrah bulunur.</div><div class="ebeyan-step"><b>Vergi tarifesini uygula:</b> Matraha gelir vergisi tarifesi uygulanır.</div><div class="ebeyan-step"><b>Mahsup edilen vergileri gir:</b> Yıl içinde kesinti yoluyla ödenen vergiler düşülür.</div><div class="ebeyan-step"><b>Ödenecek veya iade sonucunu kontrol et:</b> Sonuç bölümünde vergi borcu veya iade tutarı görülür.</div>
+  </div>
+  <div class="ebeyan-mini"><b>Öğrenci Notu:</b> Gelir vergisinde matrah gerçek kişiye ait yıllık net kazanç üzerinden bulunur.</div>
+</div>
+
+<div id="ex-gelir"></div>
+    </section>
+
+    <section id="gecici" class="section">
+      <div class="card">
+        <span class="badge b-amber">Geçici Vergi</span>
+        <h2>1032 Geçici Vergi Beyannamesi Mantığı</h2>
+        <p><b>Geçici vergi</b>, yıllık gelir veya kurumlar vergisinin yıl içinde dönem dönem peşin ödenmesi mantığına dayanır. Yıl sonunda kesinleşen yıllık vergiden mahsup edilir.</p>
+
+        <div class="compare">
+          <div class="compare-card">
+            <h3>Geçici Vergi Nedir?</h3>
+            <p>Yıl bitmeden, dönem içindeki kazanç üzerinden hesaplanan peşin vergidir.</p>
+          </div>
+          <div class="compare-card">
+            <h3>Neden Ödenir?</h3>
+            <p>Devletin vergi gelirini yıl sonunu beklemeden tahsil etmesini sağlar. Mükellef açısından yıllık verginin taksitlendirilmiş gibi ödenmesine benzer.</p>
+          </div>
+        </div>
+
+        <div class="formula">Geçici Vergi Matrahı = Dönem Kârı + KKEG - İndirimler</div>
+        <div class="formula">Ödenecek Geçici Vergi = Hesaplanan Geçici Vergi - Önceki Dönemlerde Ödenen Geçici Vergi</div>
+
+        <div class="warning-box">
+          <b>Öğrencilerin sık karıştırdığı nokta:</b><br>
+          Geçici vergi ayrı ve nihai bir vergi değildir. Yıllık gelir veya kurumlar vergisinden düşülen peşin ödemedir.
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-blue">Dönem ve Takvim</span>
+        <h2>Geçici Vergi Dönemleri</h2>
+        <p>Geçici vergi, yıl içinde üçer aylık dönemler esas alınarak düşünülür. Uygulamada beyan ve ödeme süreleri mevzuata göre değişebileceği için öğretimde temel mantık şu şekilde verilmelidir:</p>
+
+        <div class="timeline">
+          <div class="tline">
+            <div class="tdate">1. Dönem</div>
+            <div class="tinfo"><b>Ocak - Şubat - Mart</b><br>İlk üç aylık faaliyet sonucu geçici vergi matrahı hesaplanır.</div>
+          </div>
+          <div class="tline">
+            <div class="tdate">2. Dönem</div>
+            <div class="tinfo"><b>Nisan - Mayıs - Haziran</b><br>İkinci dönem kazancı değerlendirilir ve önceki geçici vergi mahsupları dikkate alınır.</div>
+          </div>
+          <div class="tline">
+            <div class="tdate">3. Dönem</div>
+            <div class="tinfo"><b>Temmuz - Ağustos - Eylül</b><br>Üçüncü geçici vergi dönemidir.</div>
+          </div>
+          <div class="tline">
+            <div class="tdate">4. Dönem</div>
+            <div class="tinfo"><b>Ekim - Kasım - Aralık</b><br>Dördüncü geçici vergi dönemidir. Beyan süresi 17 Şubat olarak gösterilir.</div>
+          </div>
+          <div class="tline">
+            <div class="tdate">Yıl Sonu</div>
+            <div class="tinfo"><b>Yıllık beyannameye geçiş</b><br>Yıl içinde ödenen geçici vergiler, yıllık gelir veya kurumlar vergisi beyannamesinde mahsup edilir.</div>
+          </div>
+        </div>
+
+        <div class="info"><b>Beyan ve ödeme zamanı:</b> Geçici vergi beyannamesi ilgili dönemden sonra kanuni süresinde verilir ve ödeme de aynı döneme bağlı olarak yapılır. Derslerde temel mantık: “Dönem biter → beyanname verilir → ödeme yapılır → yıl sonunda mahsup edilir.” şeklinde öğretilmelidir.</div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-purple">Adım Adım</span>
+        <h2>Geçici Vergi Nasıl Hesaplanır?</h2>
+        <div class="steps">
+          <div class="step"><b>Dönem kârını bul:</b> ilgili geçici vergi dönemine ait gelir ve giderleri belirle.</div>
+          <div class="step"><b>KKEG varsa ekle:</b> kanunen kabul edilmeyen giderleri dönem kârına ilave et.</div>
+          <div class="step"><b>İndirimleri düş:</b> varsa kabul edilen indirimleri düş.</div>
+          <div class="step"><b>Matrahı hesapla:</b> geçici vergi hesaplanacak tutarı belirle.</div>
+          <div class="step"><b>Vergiyi hesapla:</b> gelir veya kurum türüne göre oran/tarife uygula.</div>
+          <div class="step"><b>Önceki geçici vergileri mahsup et:</b> aynı yıl içinde daha önce ödenen geçici vergileri düş.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-amber">Örnek</span>
+        <h2>Basit Geçici Vergi Örneği</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Açıklama</th><th class="num">Tutar</th></tr></thead>
+            <tbody>
+              <tr><td>Dönem kârı</td><td class="num">600.000</td></tr>
+              <tr><td>KKEG</td><td class="num">20.000</td></tr>
+              <tr><td>Geçici vergi matrahı</td><td class="num">620.000</td></tr>
+              <tr><td>Hesaplanan geçici vergi (%25 varsayım)</td><td class="num">155.000</td></tr>
+              <tr><td>Önceki dönem ödenen geçici vergi</td><td class="num">60.000</td></tr>
+              <tr><td>Ödenecek geçici vergi</td><td class="num">95.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      
+<div class="card">
+  <span class="badge b-green">Geçici Vergiden Yıllık Vergiye Geçiş</span>
+  <h2>Öğrencilerin En Çok Karıştırdığı Süreç</h2>
+
+  <div class="flow-box">
+    <div class="flow-step">
+      <b>1. Dönem İçinde Kazanç Oluşur</b><br>
+      İşletme yıl içinde satış yapar, gelir elde eder ve muhasebe kayıtları oluşur.
+    </div>
+
+    <div class="flow-step">
+      <b>2. Geçici Vergi Hesaplanır</b><br>
+      Her geçici vergi döneminde dönem kârı üzerinden geçici vergi hesaplanır ve devlete ödenir.
+    </div>
+
+    <div class="flow-step">
+      <b>3. Yıl Sonunda Kesin Kâr Belirlenir</b><br>
+      1 Ocak – 31 Aralık arasındaki tüm gelir ve giderler değerlendirilir.
+    </div>
+
+    <div class="flow-step">
+      <b>4. Yıllık Gelir Vergisi Beyannamesi Verilir</b><br>
+      Gerçek kişinin bir yıllık toplam kazancı yıllık gelir vergisi beyannamesi ile beyan edilir.
+    </div>
+
+    <div class="flow-step">
+      <b>5. Önceden Ödenen Geçici Vergiler Mahsup Edilir</b><br>
+      Yıl içinde ödenmiş geçici vergiler, yıllık gelir vergisinden düşülür.
+    </div>
+
+    <div class="flow-step">
+      <b>6. Sonuç Bulunur</b><br>
+      Hesaplanan yıllık vergi daha büyükse fark ödenir.<br>
+      Geçici vergiler fazla ödenmişse iade veya mahsup hakkı oluşabilir.
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <b>Kısa Mantık:</b><br>
+    Geçici vergi = yıl içinde peşin ödenen vergi<br>
+    Gelir vergisi = yıl sonunda kesinleşen vergi
+  </div>
+</div>
+
+<div class="card">
+  <span class="badge b-blue">Vergi Takvimi</span>
+  <h2>Beyanname Verme ve Ödeme Dönemleri</h2>
+
+  <p>Gerçek uygulamada tarihler mevzuat değişikliklerine göre güncellenebilir. Bu tablolar eğitim amaçlı temel mantığı öğretmek için hazırlanmıştır.</p>
+
+  <div class="calendar-grid">
+
+    <div class="calendar-card">
+      <h3>KDV Beyannamesi</h3>
+      <ul>
+        <li>Aylık düzenlenir.</li>
+        <li>İlgili ay bittikten sonra beyan edilir.</li>
+        <li>Ödeme beyan dönemini takip eden sürede yapılır.</li>
+      </ul>
+    </div>
+
+    <div class="calendar-card">
+      <h3>Muhtasar Beyanname</h3>
+      <ul>
+        <li>Stopaj vergileri için düzenlenir.</li>
+        <li>Aylık veya dönemsel olabilir.</li>
+        <li>Ücret stopajı, SMMM stopajı gibi kesintiler bildirilir.</li>
+      </ul>
+    </div>
+
+    <div class="calendar-card">
+      <h3>Geçici Vergi Beyannamesi</h3>
+      <ul>
+        <li>3 aylık dönemler halinde düşünülür.</li>
+        <li>1. Dönem: Ocak-Şubat-Mart</li>
+        <li>2. Dönem: Nisan-Mayıs-Haziran</li>
+        <li>3. Dönem: Temmuz-Ağustos-Eylül</li>
+        <li>4. Dönem: Ekim-Kasım-Aralık</li>
+        <li>Dönem sonrası beyan ve ödeme yapılır.</li>
+      </ul>
+    </div>
+
+    <div class="calendar-card">
+      <h3>Gelir Vergisi Beyannamesi</h3>
+      <ul>
+        <li>1 Ocak – 31 Aralık gelirleri kapsar.</li>
+        <li>İzleyen yıl mart ayında beyan edilir.</li>
+        <li>Genellikle mart ve temmuz olmak üzere iki taksitte ödenir.</li>
+      </ul>
+    </div>
+
+    <div class="calendar-card">
+      <h3>Kurumlar Vergisi Beyannamesi</h3>
+      <ul>
+        <li>Şirketlerin yıllık kazancı için verilir.</li>
+        <li>Takvim yılı esasına göre hazırlanır.</li>
+        <li>Yıl sonu mali kâr ve matrah hesaplanır.</li>
+      </ul>
+    </div>
+
+    <div class="calendar-card">
+      <h3>Öğrenci İçin Kolay Ezber</h3>
+      <ul>
+        <li>KDV → sürekli günlük faaliyet vergisi</li>
+        <li>Muhtasar → kesinti vergileri</li>
+        <li>Geçici Vergi → peşin ödeme</li>
+        <li>Gelir/Kurumlar Vergisi → yıl sonu kesin vergi</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+
+<div class="deadline-box">
+  <h3>📅 Geçici Vergi Beyannamesi Süresi</h3>
+  <table class="deadline-table">
+    <tr><th>Dönem</th><th>Beyanname Verme Süresi</th></tr>
+    <tr><td>1. Dönem (Ocak-Şubat-Mart)</td><td>17 Mayıs</td></tr>
+    <tr><td>2. Dönem (Nisan-Mayıs-Haziran)</td><td>17 Ağustos</td></tr>
+    <tr><td>3. Dönem (Temmuz-Ağustos-Eylül)</td><td>17 Kasım</td></tr>
+    <tr><td>4. Dönem (Ekim-Kasım-Aralık)</td><td>17 Şubat</td></tr>
+  </table>
+
+  <div class="note-mini">
+    Geçici vergi beyannamesi, 3 aylık dönemi izleyen 2 nci ayın 17 nci günü saat 23.59’a kadar verilir. 2025 takvim yılından itibaren 4. dönem de uygulanır. Beyanname verme süresi içinde ödenir.
+  </div>
+</div>
+
+
+<div class="ebeyan-box">
+  <h3>💻 Geçici Vergi Beyannamesi - e-Beyanname Doldurma Aşamaları</h3>
+  <div class="ebeyan-steps">
+    <div class="ebeyan-step"><b>Geçici vergi dönemini seç:</b> <span class='code-tag'>1. Dönem</span>, <span class='code-tag'>2. Dönem</span>, <span class='code-tag'>3. Dönem</span> veya <span class='code-tag'>4. Dönem</span> seçilir.</div><div class="ebeyan-step"><b>Dönem kârını gir:</b> <span class='code-tag'>Ticari Bilanço Kârı</span> alanına dönem sonucu yazılır.</div><div class="ebeyan-step"><b>KKEG varsa ekle:</b> <span class='code-tag'>Kanunen Kabul Edilmeyen Giderler</span> alanı doldurulur.</div><div class="ebeyan-step"><b>İndirimleri düş:</b> Varsa geçici vergi matrahından indirilecek tutarlar yazılır.</div><div class="ebeyan-step"><b>Hesaplanan geçici vergiyi bul:</b> Matrah üzerinden geçici vergi hesaplanır.</div><div class="ebeyan-step"><b>Önceki dönem ödemelerini mahsup et:</b> Aynı yıl içinde daha önce ödenen geçici vergiler düşülür.</div><div class="ebeyan-step"><b>Ödenecek geçici vergiyi kontrol et:</b> Kalan tutar ödenecek geçici vergidir.</div>
+  </div>
+  <div class="ebeyan-mini"><b>Öğrenci Notu:</b> Geçici vergi yıl sonunda gelir veya kurumlar vergisinden mahsup edilen peşin vergidir.</div>
+</div>
+
+<div id="ex-gecici"></div>
+    </section>
+
+    <section id="sozluk" class="section">
+      <div class="card">
+        <span class="badge b-cyan">Vergi Sözlüğü</span>
+        <h2>Vergi Türleri Sözlüğü</h2>
+        <p>Bu bölüm, yüklediğiniz vergi bilgi sayfasındaki sözlük ve test mantığı kitaba eklenerek hazırlanmıştır.</p>
+        <div class="grid3">
+          <div class="info"><b>Gelir Üzerinden</b><br>Gelir Vergisi, Kurumlar Vergisi</div>
+          <div class="info"><b>Harcama Üzerinden</b><br>KDV, ÖTV, ÖİV</div>
+          <div class="info"><b>Servet Üzerinden</b><br>Emlak Vergisi, MTV, Veraset ve İntikal Vergisi</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-purple">Sözlük Kartları</span>
+        <h2>Kavramları Açıklayalım</h2>
+        <div class="exercise">
+          <div class="ex-title">Gelir Vergisi</div>
+          <div class="ex-q">Gerçek kişilerin bir takvim yılında elde ettikleri gelir üzerinden alınır. Artan oranlı tarife uygulanır.</div>
+        </div>
+        <div class="exercise">
+          <div class="ex-title">Kurumlar Vergisi</div>
+          <div class="ex-q">Şirketler, kooperatifler ve kurum kazancı elde eden kuruluşların kazançları üzerinden alınır.</div>
+        </div>
+        <div class="exercise">
+          <div class="ex-title">Katma Değer Vergisi (KDV)</div>
+          <div class="ex-q">Mal ve hizmet teslimlerinde ortaya çıkan katma değer üzerinden alınan harcama vergisidir.</div>
+        </div>
+        <div class="exercise">
+          <div class="ex-title">Özel Tüketim Vergisi (ÖTV)</div>
+          <div class="ex-q">Belirli mal grupları üzerinden alınan harcama vergisidir. Örneğin akaryakıt, otomobil, tütün ürünleri.</div>
+        </div>
+        <div class="exercise">
+          <div class="ex-title">Motorlu Taşıtlar Vergisi (MTV)</div>
+          <div class="ex-q">Trafik siciline kayıtlı araçlardan alınan servet vergisidir.</div>
+        </div>
+        <div class="exercise">
+          <div class="ex-title">Emlak Vergisi</div>
+          <div class="ex-q">Bina, arsa ve arazi gibi taşınmazlar üzerinden belediyelerce alınan servet vergisidir.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-green">Mini Test</span>
+        <h2>Gelir - Harcama - Servet Ayırımı (15 Soruluk Mini Test)</h2>
+        <div id="sozlukQuiz"></div>
+      </div>
+    </section>
+
+
+<section id="damga" class="section">
+<div class="card">
+<span class="badge b-amber">Damga Vergisi</span>
+<h2>Damga Vergisi Mantığı</h2>
+<p>Damga vergisi; sözleşme, beyanname ve resmi belgeler üzerinden alınan bir vergidir. e-Beyanname sisteminde verilen birçok beyannamede otomatik damga vergisi tahakkuku oluşabilir.</p>
+<div class="formula">Damga Vergisi = Belge Üzerinden Hesaplanan Yasal Tutar</div>
+<div class="info"><b>Öğrenci Notu:</b> Damga vergisi KDV gibi matrah üzerinden sürekli hesaplanan bir vergi değil; resmi belge ve işlemlerle ilişkilidir.</div>
+
+<div class="deadline-box">
+<h3>📅 Damga Vergisi Ödeme Mantığı</h3>
+<table class="deadline-table">
+<tr><th>İşlem</th><th>Açıklama</th></tr>
+<tr><td>Beyanname Verildi</td><td>Sistemde damga vergisi tahakkuku oluşabilir.</td></tr>
+<tr><td>Tahakkuk Fişi</td><td>Ödenecek damga vergisi görülür.</td></tr>
+<tr><td>Ödeme</td><td>Vergi dairesi veya dijital ödeme kanallarından yapılır.</td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<section id="gib" class="section">
+<div class="card">
+<span class="badge b-blue">GİB Sistemi</span>
+<h2>e‑Beyanname Sistemi Nasıl Çalışır?</h2>
+
+<div class="flow-diagram">
+<div class="gib-step"><b>1. Sisteme Giriş:</b> Kullanıcı kodu, parola ve şifre ile GİB/e‑Beyanname sistemine giriş yapılır.</div>
+<div class="gib-step"><b>2. Beyanname Türü Seçilir:</b> KDV, Muhtasar, Gelir, Geçici veya Kurumlar Vergisi seçilir.</div>
+<div class="gib-step"><b>3. Dönem Seçilir:</b> Ay, yıl veya geçici vergi dönemi belirlenir.</div>
+<div class="gib-step"><b>4. Alanlar Doldurulur:</b> Matrah, KDV, stopaj, KKEG, mahsup gibi bilgiler girilir.</div>
+<div class="gib-step"><b>5. Paket Oluştur:</b> Beyanname elektronik paket haline getirilir.</div>
+<div class="gib-step"><b>6. Onay ve Gönder:</b> Beyanname GİB sistemine gönderilir.</div>
+<div class="gib-step"><b>7. Tahakkuk Fişi:</b> Sistem ödeme için tahakkuk fişi oluşturur.</div>
+<div class="gib-step"><b>8. Ödeme:</b> Vergi bankadan veya dijital vergi dairesinden ödenir.</div>
+</div>
+
+<div class="warning-box">
+<b>Öğrencilerin Bilmesi Gereken En Önemli Nokta:</b><br>
+Beyanname gönderildiğinde süreç bitmez. Tahakkuk fişi oluşur ve ödeme aşaması başlar.
+</div>
+</div>
+</section>
+
+<section id="tahakkuk" class="section">
+<div class="card">
+<span class="badge b-purple">Tahakkuk Fişi</span>
+<h2>Tahakkuk Fişi Nedir?</h2>
+
+<p>Tahakkuk fişi, gönderilen beyannamenin sonucunda oluşan ve ödenecek vergiyi gösteren resmi belgedir.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Alan</th><th>Açıklama</th></tr></thead>
+<tbody>
+<tr><td>Tahakkuk No</td><td>Sistemin oluşturduğu belge numarasıdır.</td></tr>
+<tr><td>Vergi Türü</td><td>KDV, Gelir, Kurumlar vb.</td></tr>
+<tr><td>Vergi Dönemi</td><td>Beyannamenin ait olduğu dönemdir.</td></tr>
+<tr><td>Ödenecek Tutar</td><td>Vergi borcunu gösterir.</td></tr>
+<tr><td>Son Ödeme Tarihi</td><td>Verginin ödenmesi gereken son gündür.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="flow-item">
+<b>Süreç Mantığı:</b><br>
+Beyanname → Tahakkuk → Ödeme → Borcun Kapanması
+</div>
+</div>
+</section>
+
+
+<section id="baglanti" class="section">
+<div class="card">
+<span class="badge b-green">Muhasebe Bağlantısı</span>
+<h2>Beyanname ile Muhasebe Kayıtları Arasındaki İlişki</h2>
+
+<p>Her beyanname, muhasebe kayıtlarındaki belirli hesaplardan beslenir. Öğrencinin en önemli kazanımı; “hangi hesap hangi beyannamede kullanılır?” mantığını kavramaktır.</p>
+
+<h3>KDV Beyannamesi İlişkisi</h3>
+<div class="flow-diagram">
+<div class="flow-item"><span class="code-tag">391</span> Hesaplanan KDV → Satışlardan oluşur.</div>
+<div class="flow-item"><span class="code-tag">191</span> İndirilecek KDV → Alışlardan oluşur.</div>
+<div class="flow-item"><span class="code-tag">360</span> Ödenecek Vergi → 391 büyükse oluşur.</div>
+<div class="flow-item"><span class="code-tag">190</span> Devreden KDV → 191 büyükse oluşur.</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Muhasebe Hesabı</th><th>Beyanname Alanı</th><th>Mantık</th></tr></thead>
+<tbody>
+<tr><td>391 Hesaplanan KDV</td><td>Hesaplanan KDV</td><td>Satışlardan doğan KDV</td></tr>
+<tr><td>191 İndirilecek KDV</td><td>İndirilecek KDV</td><td>Alışlardan doğan KDV</td></tr>
+<tr><td>360 Ödenecek Vergi</td><td>Ödenecek KDV</td><td>Devlete ödenecek sonuç</td></tr>
+<tr><td>190 Devreden KDV</td><td>Devreden KDV</td><td>Sonraki döneme aktarılır</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Muhtasar Beyanname İlişkisi</h3>
+<div class="flow-diagram">
+<div class="flow-item"><span class="code-tag">360</span> Ödenecek Vergi ve Fonlar → Stopaj borçları burada izlenir.</div>
+<div class="flow-item"><span class="code-tag">770</span> Genel Yönetim Giderleri → Yönetim personeli ücretleri.</div>
+<div class="flow-item"><span class="code-tag">760</span> Pazarlama Satış Dağıtım Giderleri → Satış personeli ücretleri.</div>
+<div class="flow-item"><span class="code-tag">335</span> Personele Borçlar → Net ücret borcu.</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Muhasebe Hesabı</th><th>Beyanname Alanı</th><th>Mantık</th></tr></thead>
+<tbody>
+<tr><td>360 Ödenecek Vergi ve Fonlar</td><td>Stopaj Tutarı</td><td>Devlete ödenecek kesinti</td></tr>
+<tr><td>770 Genel Yönetim Giderleri</td><td>Ücret Matrahı</td><td>Yönetim ücret giderleri</td></tr>
+<tr><td>760 Pazarlama Satış Dağıtım Giderleri</td><td>Ücret Matrahı</td><td>Satış personeli ücretleri</td></tr>
+<tr><td>335 Personele Borçlar</td><td>Net Ücret Bilgisi</td><td>Personele ödenecek net tutar</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Gelir Vergisi Beyannamesi İlişkisi</h3>
+<div class="flow-diagram">
+<div class="flow-item"><span class="code-tag">600</span> Yurtiçi Satışlar → Ticari kazancın temel gelir kaynağı.</div>
+<div class="flow-item"><span class="code-tag">621</span> Satılan Ticari Mallar Maliyeti → Kazançtan düşülen maliyet.</div>
+<div class="flow-item"><span class="code-tag">770</span> Genel Yönetim Giderleri → İndirilebilir giderler.</div>
+<div class="flow-item"><span class="code-tag">193</span> Peşin Ödenen Vergiler → Mahsup edilir.</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Muhasebe Hesabı</th><th>Beyanname Alanı</th><th>Mantık</th></tr></thead>
+<tbody>
+<tr><td>600 Yurtiçi Satışlar</td><td>Hasılat</td><td>Gelir unsuru</td></tr>
+<tr><td>621 Satılan Ticari Mallar Maliyeti</td><td>Giderler</td><td>Kazançtan düşülür</td></tr>
+<tr><td>770 Genel Yönetim Giderleri</td><td>İndirilecek Giderler</td><td>Vergi matrahını azaltır</td></tr>
+<tr><td>193 Peşin Ödenen Vergiler</td><td>Mahsup Edilecek Vergiler</td><td>Önceden ödenen vergi</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Geçici Vergi Beyannamesi İlişkisi</h3>
+<div class="flow-diagram">
+<div class="flow-item"><span class="code-tag">690</span> Dönem Kârı veya Zararı → Geçici vergi matrahının temelidir.</div>
+<div class="flow-item"><span class="code-tag">689</span> Diğer Olağandışı Gider ve Zararlar → KKEG olabilir.</div>
+<div class="flow-item"><span class="code-tag">193</span> Peşin Ödenen Vergiler → Mahsup edilir.</div>
+<div class="flow-item"><span class="code-tag">371</span> Dönem Kârının Peşin Ödenen Vergileri → Önceki geçici vergi mahsupları.</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Muhasebe Hesabı</th><th>Beyanname Alanı</th><th>Mantık</th></tr></thead>
+<tbody>
+<tr><td>690 Dönem Kârı veya Zararı</td><td>Ticari Bilanço Kârı</td><td>Dönem sonucu</td></tr>
+<tr><td>689 Diğer Olağandışı Gider ve Zararlar</td><td>KKEG</td><td>Vergi matrahına eklenebilir</td></tr>
+<tr><td>193 Peşin Ödenen Vergiler</td><td>Mahsup</td><td>Önceden ödenen vergiler</td></tr>
+<tr><td>371 Dönem Kârının Peşin Ödenen Vergileri</td><td>Geçici Vergi Mahsubu</td><td>Yıl içi geçici vergiler</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Kurumlar Vergisi Beyannamesi İlişkisi</h3>
+<div class="flow-diagram">
+<div class="flow-item"><span class="code-tag">690</span> Dönem Kârı veya Zararı hesabı kapanır.</div>
+<div class="flow-item"><span class="code-tag">691</span> Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları çalışır.</div>
+<div class="flow-item"><span class="code-tag">370</span> Dönem Kârı Vergi Karşılıkları hesabı oluşur.</div>
+<div class="flow-item"><span class="code-tag">371</span> Peşin ödenen vergiler mahsup edilir.</div>
+<div class="flow-item"><span class="code-tag">689</span> KKEG niteliğinde giderler mali kâra eklenebilir.</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Muhasebe Hesabı</th><th>Beyanname Alanı</th><th>Mantık</th></tr></thead>
+<tbody>
+<tr><td>690 Dönem Kârı veya Zararı</td><td>Ticari Bilanço Kârı</td><td>Beyanname başlangıç noktası</td></tr>
+<tr><td>689 Diğer Olağandışı Gider ve Zararlar</td><td>KKEG</td><td>Mali kâra eklenebilir</td></tr>
+<tr><td>691 Vergi Karşılıkları</td><td>Vergi Gideri</td><td>Dönem vergi karşılığı</td></tr>
+<tr><td>370 Dönem Kârı Vergi Karşılıkları</td><td>Ödenecek Kurumlar Vergisi</td><td>Vergi borcu</td></tr>
+<tr><td>371 Peşin Ödenen Vergiler</td><td>Mahsup Edilecek Vergiler</td><td>Geçici vergi mahsupları</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warning-box">
+<b>Öğrenci İçin En Önemli Mantık:</b><br>
+Beyanname rakamları doğrudan muhasebe hesaplarından gelir. Bu nedenle önce muhasebe kayıtları doğru olmalı, sonra beyanname hazırlanmalıdır.
+</div>
+
+</div>
+</section>
+
+
+<section id="hatalar" class="section">
+<div class="card">
+<span class="badge b-red">Sık Yapılan Hatalar</span>
+<h2>Öğrencilerin En Çok Karıştırdığı Noktalar</h2>
+
+<div class="mistake"><b>191 ve 391 hesaplarını karıştırmak</b><br>191 alış KDV’si, 391 satış KDV’sidir.</div>
+
+<div class="mistake"><b>KKEG’yi matraha eklemeyi unutmak</b><br>KKEG ticari kâra ilave edilir.</div>
+
+<div class="mistake"><b>Geçici vergiyi mahsup etmemek</b><br>Yıl içinde ödenen geçici vergi yıllık vergiden düşülür.</div>
+
+<div class="mistake"><b>Stopajı net tutardan hesaplamak</b><br>Stopaj her zaman brüt tutar üzerinden hesaplanır.</div>
+
+<div class="mistake"><b>Gelir vergisi ile kurumlar vergisini karıştırmak</b><br>Gerçek kişi → Gelir Vergisi, Şirket → Kurumlar Vergisi.</div>
+
+<div class="mistake"><b>Tahakkuk fişini ödeme belgesi sanmak</b><br>Tahakkuk fişi verginin oluştuğunu gösterir; ödeme ayrıca yapılır.</div>
+</div>
+</section>
+<section id="alistirmalar" class="section">
+      <div class="card">
+        <span class="badge b-blue">Uygulama Alanı</span>
+        <h2>Yönlendirmeli Alıştırmalar</h2>
+        <p>Bu bölümde tüm konulardan karışık alıştırmalar yer alır. Her soruda ipucu ve cevap gösterme özelliği bulunur.</p>
+      </div>
+      <div id="ex-all"></div>
+    </section>
+
+    <section id="beyanname" class="section">
+      <div class="card">
+        <span class="badge b-green">Beyanname Modülleri</span>
+        <h2>Hazırladığımız Etkileşimli Beyanname ve Muhasebe Modülleri</h2>
+        <p>Aşağıdaki bağlantılar bu kitapla aynı klasörde bulunan HTML dosyalarını açar. Kitabı ve modül dosyalarını aynı klasöre koyarsanız düğmeler doğrudan çalışır.</p>
+
+        <div class="warning-box">
+          <b>Önemli:</b> Bu kitap tek başına açıldığında, bağlantılı modül dosyaları aynı klasörde değilse düğmeler çalışmaz. Bu nedenle tüm HTML modüllerini aynı klasörde saklayınız.
+        </div>
+
+        <div class="module-grid">
+          <div class="module-card">
+            <h3>1015A KDV Beyannamesi</h3>
+            <p>KDV matrahları, 191/391 ilişkisi, devreden ve ödenecek KDV mantığı.</p>
+            <a href="kdv_1015a_egitim_modulu_yazdirilabilir_A4_alan_numarali.html" target="_blank">1015A KDV Modülünü Aç</a>
+            <a href="kdv_1015a_egitim_modulu_yazdirilabilir_A4_duzeltildi.html" target="_blank">Alternatif KDV</a>
+            <div class="module-status ok">Dosya adı güncellendi: kdv_1015a_egitim_modulu_yazdirilabilir_A4_alan_numarali.html</div>
+          </div>
+
+          <div class="module-card">
+            <h3>1003 Muhtasar Beyanname</h3>
+            <p>Stopaj, ücret, SMMM ödemesi ve muhtasar beyan mantığı.</p>
+            <a href="muhtasar_beyanname_1003_yazdirilabilir_kod_duzeltildi.html" target="_blank">1003 Muhtasar Modülünü Aç</a>
+            <a href="muhtasar_beyanname_ogretim_modulu_gelistirilmis.html" target="_blank">Eğitim Modülü</a>
+            <div class="module-status ok">Dosya adı güncellendi: muhtasar_beyanname_1003_yazdirilabilir_kod_duzeltildi.html</div>
+          </div>
+
+          <div class="module-card">
+            <h3>1001A Gelir Vergisi Beyannamesi</h3>
+            <p>Gerçek kişi gelirleri, artan oranlı tarife, indirimler, mahsuplar ve iade/ödeme mantığı.</p>
+            <a href="1001a_gelir_vergisi_beyanname_egitim_modulu.html" target="_blank">1001A Gelir Vergisi Modülünü Aç</a>
+            <a href="gelir vergisi modülü.html" target="_blank">Alternatif Gelir Modülü</a>
+            <div class="module-status ok">Dosya adı güncellendi: 1001a_gelir_vergisi_beyanname_egitim_modulu.html</div>
+          </div>
+
+          <div class="module-card">
+            <h3>1032 Geçici Vergi Beyannamesi</h3>
+            <p>Dönem içi kâr üzerinden geçici vergi hesaplama, önceki dönem mahsupları ve yıllık beyanname bağlantısı.</p>
+            <a href="1032_gecici_vergi_beyanname_egitim_modulu_20_seviye.html" target="_blank">1032 Geçici Vergi Modülünü Aç</a>
+            <a href="1032_gecici_vergi_beyanname_egitim_modulu.html" target="_blank">Alternatif Geçici</a>
+            <div class="module-status ok">Dosya adı güncellendi: 1032_gecici_vergi_beyanname_egitim_modulu_20_seviye.html</div>
+          </div>
+
+          <div class="module-card">
+            <h3>1010 Kurumlar Vergisi Beyannamesi</h3>
+            <p>Ticari kâr, KKEG, geçmiş yıl zararı, istisna, geçici vergi ve iade senaryoları.</p>
+            <a href="1010_kurumlar_vergisi_beyanname_egitim_modulu_aciklayici.html" target="_blank">1010 Kurumlar Vergisi Modülünü Aç</a>
+            <a href="1010_kurumlar_vergisi_beyanname_egitim_modulu.html" target="_blank">Alternatif 1010</a>
+            <div class="module-status ok">Dosya adı güncellendi: 1010_kurumlar_vergisi_beyanname_egitim_modulu_aciklayici.html</div>
+          </div>
+
+          <div class="module-card">
+            <h3>Bilgisayarlı Muhasebe Eğitim Platformu</h3>
+            <p>Fiş, yevmiye, büyük defter, mizan, gelir tablosu ve bilanço simülasyonu.</p>
+            <a href="bilgisayarli_muhasebe_egitim_platformu_v32_personel_metni_duzeltildi.html" target="_blank">Muhasebe Platformunu Aç</a>
+            <a href="bilgisayarli_muhasebe_egitim_platformu_v31_kar_zarar_duzeltildi.html" target="_blank">Alternatif Platform</a>
+            <div class="module-status ok">Dosya adı güncellendi: bilgisayarli_muhasebe_egitim_platformu_v32_personel_metni_duzeltildi.html</div>
+          </div>
+
+          <div class="module-card">
+            <h3>İşletme Defteri Eğitim Modülü</h3>
+            <p>İşletme defteri, gelir-gider sayfaları ve işletme hesabı özeti uygulamaları.</p>
+            <a href="isletme_defteri_cozum_yazdir_duzeltildi.html" target="_blank">İşletme Defteri Modülünü Aç</a>
+            <a href="isletme_defteri_cozum_defter_ve_ozet_doldurur.html" target="_blank">Alternatif İşletme Defteri</a>
+            <div class="module-status ok">Yeni bağlantı eklendi.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="test" class="section">
+      <div class="card">
+        <span class="badge b-purple">Genel Test</span>
+        <h2>30 Soruluk Genel Değerlendirme Testi</h2>
+        <p>Seçenekli sorularda doğru cevabı işaretleyin. Yanlış cevapta cevap kırmızı, doğru cevapta yeşil görünür.</p>
+      </div>
+      <div id="quizArea"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const exercises = [
+  {id:"v1",sec:"vergi",title:"Vergi Türünü Bul",topic:"Vergi Sistemi",q:"Market alışverişinde ödenen vergi hangi gruba girer?",hint:"Alışveriş ve tüketim varsa harcama vergisini düşün.",answer:"Harcama üzerinden alınan vergidir. Örnek: KDV.",work:"Gelir: kazanma, Harcama: satın alma, Servet: sahip olma."},
+  {id:"v2",sec:"vergi",title:"Gelir-Harcama-Servet",topic:"Vergi Sistemi",q:"Kurumlar vergisi hangi ekonomik unsur üzerinden alınır?",hint:"Şirketlerin elde ettiği kârı düşün.",answer:"Gelir üzerinden alınan vergidir.",work:"Kurumlar vergisi şirket kârı üzerinden hesaplanır."},
+  {id:"v3",sec:"vergi",title:"4T Sıralama",topic:"Vergilendirme Süreci",q:"Tarh, tebliğ, tahakkuk, tahsil kavramlarını doğru sıraya koyunuz.",hint:"Önce hesaplanır, sonra bildirilir, sonra ödenecek hale gelir, en son ödenir.",answer:"Tarh → Tebliğ → Tahakkuk → Tahsil",work:"Vergilendirme süreci 4T olarak hatırlanabilir."},
+  {id:"v4",sec:"vergi",title:"Verginin Tarafları",topic:"Mükellef ve Sorumlu",q:"İşveren ücret stopajını kesip vergi dairesine yatırıyorsa işveren hangi konumdadır?",hint:"Verginin asıl borçlusu işçidir; işveren aracıdır.",answer:"İşveren vergi sorumlusudur.",work:"Vergi sorumlusu, mükellef adına kesinti yapıp devlete öder."},
+
+  {id:"k1",sec:"kdv",title:"Basit KDV Hesabı",topic:"KDV",q:"100.000 TL + %20 KDV mal alışında 191 İndirilecek KDV kaç TL olur?",hint:"KDV = Matrah × Oran. 100.000 × %20.",answer:"20.000 TL",work:"100.000 × 0,20 = 20.000 TL"},
+  {id:"k2",sec:"kdv",title:"Satış KDV'si",topic:"KDV",q:"250.000 TL + %20 KDV satışta 391 Hesaplanan KDV kaç TL olur?",hint:"Satışlarda KDV 391 hesapta izlenir.",answer:"50.000 TL",work:"250.000 × 0,20 = 50.000 TL"},
+  {id:"k3",sec:"kdv",title:"Ödenecek KDV",topic:"KDV",q:"191 İndirilecek KDV 40.000 TL, 391 Hesaplanan KDV 90.000 TL ise sonuç nedir?",hint:"391 büyükse ödenecek KDV çıkar.",answer:"50.000 TL ödenecek KDV.",work:"90.000 - 40.000 = 50.000 TL"},
+  {id:"k4",sec:"kdv",title:"Devreden KDV",topic:"KDV",q:"191 İndirilecek KDV 120.000 TL, 391 Hesaplanan KDV 80.000 TL ise sonuç nedir?",hint:"191 büyükse devreden KDV oluşur.",answer:"40.000 TL devreden KDV.",work:"120.000 - 80.000 = 40.000 TL devreden KDV"},
+  {id:"k5",sec:"kdv",title:"KDV Dahil Tutar",topic:"KDV",q:"KDV hariç 60.000 TL olan bir mal %20 KDV ile toplam kaç TL olur?",hint:"Önce KDV’yi bul, sonra matraha ekle.",answer:"72.000 TL",work:"60.000 × 0,20 = 12.000; 60.000 + 12.000 = 72.000 TL"},
+
+  {id:"m1",sec:"muhtasar",title:"Stopaj Hesabı",topic:"Muhtasar",q:"Brüt 20.000 TL SMMM ücretinde %20 stopaj kaç TL olur?",hint:"Stopaj brüt tutar üzerinden hesaplanır.",answer:"4.000 TL",work:"20.000 × 0,20 = 4.000 TL"},
+  {id:"m2",sec:"muhtasar",title:"Net Ödeme",topic:"Muhtasar",q:"Brüt 30.000 TL, %20 stopaj varsa KDV dikkate alınmadan net ödeme kaç TL olur?",hint:"Net = Brüt - Stopaj.",answer:"24.000 TL",work:"30.000 - 6.000 = 24.000 TL"},
+  {id:"m3",sec:"muhtasar",title:"Vergi Sorumlusu",topic:"Muhtasar",q:"SMMM stopajını kesip devlete yatıran işletme hangi konumdadır?",hint:"Vergiyi kesip ödeyen kişi sorumludur.",answer:"Vergi sorumlusudur.",work:"Mükellef SMMM, vergi sorumlusu ödemeyi yapan işletmedir."},
+  {id:"m4",sec:"muhtasar",title:"360 Hesabı",topic:"Muhtasar",q:"Kesilen stopaj muhasebede genellikle hangi hesapta izlenir?",hint:"Ödenecek vergi borcu hesabını düşün.",answer:"360 Ödenecek Vergi ve Fonlar.",work:"Stopaj, işletme için devlete ödenecek vergi borcudur."},
+
+  {id:"kv1",sec:"kurumlar",title:"Kurumlar Vergisi Matrahı",topic:"Kurumlar Vergisi",q:"Ticari kâr 500.000 TL, KKEG 20.000 TL, geçmiş yıl zararı 70.000 TL ise matrah kaç TL olur?",hint:"Ticari kâra KKEG eklenir, zarar düşülür.",answer:"450.000 TL",work:"500.000 + 20.000 - 70.000 = 450.000 TL"},
+  {id:"kv2",sec:"kurumlar",title:"Hesaplanan Vergi",topic:"Kurumlar Vergisi",q:"Kurumlar vergisi matrahı 800.000 TL ise %25 vergi kaç TL olur?",hint:"Matrahı 0,25 ile çarp.",answer:"200.000 TL",work:"800.000 × 0,25 = 200.000 TL"},
+  {id:"kv3",sec:"kurumlar",title:"Mahsup Sonucu",topic:"Kurumlar Vergisi",q:"Hesaplanan vergi 150.000 TL, geçici vergi 100.000 TL ise ödenecek vergi kaç TL olur?",hint:"Hesaplanan vergiden mahsup edilen vergiyi düş.",answer:"50.000 TL",work:"150.000 - 100.000 = 50.000 TL"},
+  {id:"kv4",sec:"kurumlar",title:"İade Durumu",topic:"Kurumlar Vergisi",q:"Hesaplanan vergi 75.000 TL, ödenen geçici vergi 90.000 TL ise sonuç nedir?",hint:"Mahsup hesaplanan vergiden büyükse iade çıkar.",answer:"15.000 TL iade çıkar.",work:"90.000 - 75.000 = 15.000 TL"},
+  {id:"kv5",sec:"kurumlar",title:"KKEG Mantığı",topic:"Kurumlar Vergisi",q:"Trafik cezası gider yazılmışsa kurumlar vergisi beyannamesinde ne yapılır?",hint:"Vergi kanunları bu gideri kabul etmiyorsa ticari kâra eklenir.",answer:"KKEG olarak ticari kâra eklenir.",work:"KKEG = Kanunen kabul edilmeyen gider."},
+
+  {id:"a1",sec:"all",title:"Karışık 1",topic:"Genel",q:"Satış KDV’si alış KDV’sinden büyükse hangi sonuç çıkar?",hint:"Devlete tahsil edilen KDV daha fazladır.",answer:"Ödenecek KDV çıkar.",work:"391 > 191 ise 360 Ödenecek Vergi ve Fonlar."},
+  {id:"a2",sec:"all",title:"Karışık 2",topic:"Genel",q:"Kurumlar vergisinde 371 hesabı neyi ifade eder?",hint:"Yıl içinde peşin ödenmiş vergiyi düşün.",answer:"Dönem kârının peşin ödenen vergileri / geçici vergi mahsubu.",work:"371, hesaplanan kurumlar vergisinden mahsup edilir."},
+  {id:"a3",sec:"all",title:"Karışık 3",topic:"Genel",q:"Beyanname vermek hangi tarh yöntemine örnektir?",hint:"Mükellef kendi matrahını bildirir.",answer:"Beyana dayalı tarh.",work:"Modern vergi sisteminde mükellef beyanı esastır."},
+  {id:"a4",sec:"all",title:"Karışık 4",topic:"Genel",q:"KDV beyannamesinde 190 Devreden KDV ne zaman oluşur?",hint:"Alışlarda ödenen KDV daha fazla olduğunda.",answer:"191 İndirilecek KDV, 391 Hesaplanan KDV’den büyükse oluşur.",work:"191 - 391 = Devreden KDV."},
+
+  {id:"gv1",sec:"gelir",title:"Gelir Vergisi Mükellefi",topic:"Gelir Vergisi",q:"Gelir vergisi gerçek kişiler için mi, şirketler için mi uygulanır?",hint:"Kurumlar vergisi şirketler için kullanılır.",answer:"Gelir vergisi gerçek kişiler için uygulanır.",work:"Gerçek kişi: şahıs; tüzel kişi/şirket: kurumlar vergisi."},
+  {id:"gv2",sec:"gelir",title:"Gelir Vergisi Matrahı",topic:"Gelir Vergisi",q:"Ticari kazanç 300.000 TL, indirilecek gider 40.000 TL ise gelir vergisi matrahı kaç TL olur?",hint:"Gelirden indirilecek tutarı düş.",answer:"260.000 TL",work:"300.000 - 40.000 = 260.000 TL"},
+  {id:"gv3",sec:"gelir",title:"Artan Oranlı Tarife",topic:"Gelir Vergisi",q:"Gelir vergisinde oranlar neden her gelir seviyesi için aynı değildir?",hint:"Gelir arttıkça vergi ödeme gücü de artar.",answer:"Çünkü gelir vergisi artan oranlı tarife mantığıyla hesaplanır.",work:"Daha yüksek gelir dilimine giren kısım daha yüksek oranla vergilendirilebilir."},
+  {id:"gv4",sec:"gelir",title:"Mahsup",topic:"Gelir Vergisi",q:"Yıl içinde kesinti yoluyla ödenen vergiler yıllık gelir vergisinde ne yapılır?",hint:"Daha önce ödenmiş vergi ikinci kez ödenmez.",answer:"Hesaplanan gelir vergisinden mahsup edilir.",work:"Hesaplanan vergi - mahsuplar = ödenecek/iade."},
+
+  {id:"gc1",sec:"gecici",title:"Geçici Vergi Mantığı",topic:"Geçici Vergi",q:"Geçici vergi neden yıl içinde ödenir?",hint:"Yıllık verginin dönem içinde peşin ödenmesi mantığıdır.",answer:"Yıllık gelir/kurumlar vergisine mahsuben peşin vergi ödenmesi için.",work:"Geçici vergi yıl sonunda yıllık beyannamede mahsup edilir."},
+  {id:"gc2",sec:"gecici",title:"Geçici Vergi Hesabı",topic:"Geçici Vergi",q:"Geçici vergi matrahı 400.000 TL ve oran %25 ise hesaplanan geçici vergi kaç TL olur?",hint:"Matrahı 0,25 ile çarp.",answer:"100.000 TL",work:"400.000 × 0,25 = 100.000 TL"},
+  {id:"gc3",sec:"gecici",title:"Önceki Dönem Mahsubu",topic:"Geçici Vergi",q:"Hesaplanan geçici vergi 120.000 TL, önceki dönemlerde ödenen 70.000 TL ise ödenecek kaç TL olur?",hint:"Önceden ödeneni düş.",answer:"50.000 TL",work:"120.000 - 70.000 = 50.000 TL"},
+  {id:"gc4",sec:"gecici",title:"Yıllık Beyanname İlişkisi",topic:"Geçici Vergi",q:"Geçici vergi yıl sonunda hangi beyannamelerde mahsup edilir?",hint:"Gelir veya kurum kazancı ile ilişkili yıllık beyannameleri düşün.",answer:"Gelir vergisi veya kurumlar vergisi beyannamesinde mahsup edilir.",work:"Geçici vergi nihai vergi değil, yıllık vergiden düşülen peşin ödemedir."},
+
+  {id:"s1",sec:"all",title:"Vergi Sözlüğü",topic:"Vergi Türleri",q:"MTV hangi vergi grubunda yer alır?",hint:"Araç sahibi olmak servet unsurudur.",answer:"Servet üzerinden alınan vergidir.",work:"MTV, motorlu taşıta sahip olma nedeniyle alınır."},
+  {id:"s2",sec:"all",title:"Vergi Sözlüğü",topic:"Vergi Türleri",q:"ÖTV hangi vergi grubunda yer alır?",hint:"Belirli malları satın alma/tüketme durumunu düşün.",answer:"Harcama üzerinden alınan vergidir.",work:"ÖTV, belirli malların tüketimi üzerinden alınır."}
+
+  ,{id:"gv5",sec:"gelir",title:"Beyan Dönemi",topic:"Gelir Vergisi",q:"2026 yılında elde edilen gelirler genel olarak hangi yıl ve ayda beyan edilir?",hint:"Gelir vergisinde yıllık dönem 1 Ocak - 31 Aralık’tır, beyan izleyen yıldadır.",answer:"2027 yılının Mart ayında beyan edilir.",work:"2026 gelirleri → 2027 Mart ayında yıllık gelir vergisi beyannamesi."},
+  {id:"gv6",sec:"gelir",title:"Ödeme Zamanı",topic:"Gelir Vergisi",q:"Yıllık gelir vergisi genel olarak kaç taksitte ödenir?",hint:"Mart ayında beyan edilir; ödeme taksitleri mart ve temmuz olarak öğretilir.",answer:"Genel olarak iki taksitte ödenir: Mart ve Temmuz.",work:"Beyanname Mart ayında verilir; ödeme mart ve temmuz taksitleriyle yapılır."},
+  {id:"gv7",sec:"gelir",title:"Gerçek Kişi - Şirket Ayrımı",topic:"Gelir Vergisi",q:"Bir şahıs işletmesi sahibinin elde ettiği ticari kazanç hangi vergi türüyle ilişkilidir?",hint:"Şahıs işletmesi gerçek kişiye aittir.",answer:"Gelir vergisi ile ilişkilidir.",work:"Şahıs/gerçek kişi → gelir vergisi; şirket/tüzel kişi → kurumlar vergisi."},
+  {id:"gv8",sec:"gelir",title:"Mahsup Mantığı",topic:"Gelir Vergisi",q:"Hesaplanan gelir vergisi 80.000 TL, yıl içinde kesinti yoluyla ödenen vergi 25.000 TL ise ödenecek vergi kaç TL olur?",hint:"Hesaplanan vergiden mahsup edilen vergiyi düş.",answer:"55.000 TL",work:"80.000 - 25.000 = 55.000 TL"},
+
+  {id:"gc5",sec:"gecici",title:"Dönem Mantığı",topic:"Geçici Vergi",q:"Ocak-Şubat-Mart ayları hangi geçici vergi dönemidir?",hint:"Yılın ilk üç ayıdır.",answer:"1. geçici vergi dönemidir.",work:"1. dönem: Ocak, Şubat, Mart."},
+  {id:"gc6",sec:"gecici",title:"Peşin Vergi",topic:"Geçici Vergi",q:"Geçici vergi yıl sonunda ne yapılır?",hint:"Yıl içinde ödenen vergi, yıllık vergiden düşülür.",answer:"Yıllık gelir veya kurumlar vergisinden mahsup edilir.",work:"Geçici vergi = yıllık vergiye mahsuben peşin ödeme."},
+  {id:"gc7",sec:"gecici",title:"KKEG Etkisi",topic:"Geçici Vergi",q:"Dönem kârı 300.000 TL, KKEG 30.000 TL ise geçici vergi matrahı kaç TL olur?",hint:"KKEG matraha eklenir.",answer:"330.000 TL",work:"300.000 + 30.000 = 330.000 TL"},
+  {id:"gc8",sec:"gecici",title:"Önceki Dönem Mahsubu",topic:"Geçici Vergi",q:"Hesaplanan geçici vergi 150.000 TL, önceki dönemlerde ödenen geçici vergi 110.000 TL ise ödenecek kaç TL olur?",hint:"Önceki dönem ödemesini düş.",answer:"40.000 TL",work:"150.000 - 110.000 = 40.000 TL"},
+  {id:"gc9",sec:"gecici",title:"4. Geçici Vergi Dönemi",topic:"Geçici Vergi",q:"Ekim-Kasım-Aralık ayları hangi geçici vergi dönemidir ve beyan tarihi hangi gün olarak gösterilir?",hint:"Yılın son üç ayı artık ayrıca 4. dönem olarak izlenir.",answer:"4. geçici vergi dönemidir. Beyan tarihi 17 Şubat olarak gösterilir.",work:"4. Dönem: Ekim-Kasım-Aralık → 17 Şubat"},
+  {id:"eb1",sec:"all",title:"e-Beyanname Aşaması",topic:"e-Beyanname",q:"KDV beyannamesinde önce <span class='code-tag'>101</span> Teslim ve Hizmet Tutarı ile <span class='code-tag'>391</span> Hesaplanan KDV mi, yoksa <span class='code-tag'>191</span> İndirilecek KDV mi kontrol edilmelidir?",hint:"Satışlardan doğan KDV 391, alışlardan doğan KDV 191 hesapta izlenir.",answer:"İkisi de kontrol edilir; satışlar 391, alışlar 191 hesabıyla karşılaştırılır.",work:"Ödenecek/devreden KDV sonucuna ulaşmak için 391 ve 191 birlikte değerlendirilir."},
+  {id:"eb2",sec:"all",title:"e-Beyanname Aşaması",topic:"e-Beyanname",q:"Kurumlar vergisinde ticari kâr doğrudan matrah mıdır?",hint:"KKEG, istisna, indirim ve geçmiş yıl zararlarını düşün.",answer:"Hayır. Ticari kâr mali kâra dönüştürülür; sonra matrah bulunur.",work:"Matrah = Ticari Kâr + KKEG - İstisnalar - Zararlar - İndirimler."},
+  {id:"muasg1",sec:"muhtasar",title:"Asgari Ücret İstisnası",topic:"Muhtasar",q:"Asgari ücret tamamen vergiden muaf mıdır?",hint:"Ücret tamamen vergisiz değildir; istisna mantığını düşün.",answer:"Hayır. Asgari ücrete isabet eden gelir vergisi kısmına istisna uygulanır.",work:"Asgari ücret kadar olan gelir vergisi tutarı vergiden düşülür."},
+  {id:"muasg2",sec:"muhtasar",title:"Ücret Stopajı",topic:"Muhtasar",q:"Ücret stopajı net ücret üzerinden mi, brüt ücret üzerinden mi hesaplanır?",hint:"Vergi matrahı brüt ücretten türetilir.",answer:"Brüt ücret üzerinden hesaplanır.",work:"Brüt ücret → SGK kesintileri → gelir vergisi matrahı → stopaj."},
+  {id:"muasg3",sec:"muhtasar",title:"Damga Vergisi İstisnası",topic:"Muhtasar",q:"Asgari ücrette damga vergisi açısından nasıl bir uygulama vardır?",hint:"Asgari ücret kadar olan kısım için istisna uygulanır.",answer:"Asgari ücret kadar damga vergisi istisnası uygulanır.",work:"Bordroda damga vergisi istisna tutarı görülür."},
+  {id:"mukod1",sec:"muhtasar",title:"Muhtasar Kodları",topic:"Muhtasar",q:"Ücret ödemelerinde genellikle hangi muhtasar kodu kullanılır?",hint:"Personel ücretleri için kullanılan temel kodu düşün.",answer:"011 kodu kullanılır.",work:"011 → Ücret ödemeleri stopaj kodu."},
+  {id:"mukod2",sec:"muhtasar",title:"Serbest Meslek Kodu",topic:"Muhtasar",q:"SMMM ödemelerinde hangi muhtasar kodu kullanılabilir?",hint:"Serbest meslek ödemeleri kodunu düşün.",answer:"021 kodu kullanılır.",work:"021 → Serbest meslek ödemeleri."},
+  {id:"mukod3",sec:"muhtasar",title:"Kira Stopaj Kodu",topic:"Muhtasar",q:"İşyeri kira stopajında hangi muhtasar kodu kullanılır?",hint:"Kira ödemeleri için kullanılan kodu düşün.",answer:"041 kodu kullanılır.",work:"041 → Kira ödemeleri stopaj kodu."}
+];
+
+
+const quizzes = [
+  {q:"Aşağıdakilerden hangisi harcama üzerinden alınan vergidir?",opts:["Kurumlar Vergisi","KDV","Gelir Vergisi","Emlak Vergisi"],ans:1},
+  {q:"Verginin hesaplanmasına ne denir?",opts:["Tarh","Tebliğ","Tahakkuk","Tahsil"],ans:0},
+  {q:"Satışlarda tahsil edilen KDV hangi hesapta izlenir?",opts:["191","153","391","370"],ans:2},
+  {q:"Stopaj kesintileri hangi beyannameyle bildirilir?",opts:["KDV","Muhtasar","Emlak","MTV"],ans:1},
+  {q:"Kurumlar vergisi matrahı 400.000 TL ise %25 vergi kaç TL’dir?",opts:["80.000","90.000","100.000","120.000"],ans:2},
+  {q:"KKEG kurumlar vergisi hesabında ne yapılır?",opts:["Düşülür","Eklenir","Yok sayılır","KDV’ye eklenir"],ans:1},
+  {q:"191 > 391 ise hangi sonuç oluşur?",opts:["Ödenecek KDV","Devreden KDV","Kurumlar Vergisi","Stopaj"],ans:1},
+  {q:"Verginin ödenmesine ne denir?",opts:["Tarh","Tahsil","Tebliğ","Matrah"],ans:1},
+  {q:"Gelir vergisi kimler için uygulanır?",opts:["Şirketler","Gerçek kişiler","Belediyeler","Kooperatifler"],ans:1},
+  {q:"Kurumlar vergisi hangi kazanç üzerinden hesaplanır?",opts:["Şahsi gelir","Şirket kazancı","KDV matrahı","Ücret"],ans:1},
+  {q:"Muhtasar beyannamede hangi vergi bildirilir?",opts:["Motorlu taşıt","Stopaj","KDV","ÖTV"],ans:1},
+  {q:"KDV beyannamesinde alış KDV’si hangi hesapta izlenir?",opts:["391","191","360","153"],ans:1},
+  {q:"Geçici vergi ne tür bir vergidir?",opts:["Kesin vergi","Peşin vergi","Servet vergisi","Harç"],ans:1},
+  {q:"1. geçici vergi dönemi hangi ayları kapsar?",opts:["Ocak-Şubat-Mart","Nisan-Mayıs-Haziran","Temmuz-Ağustos-Eylül","Ekim-Kasım-Aralık"],ans:0},
+  {q:"4. geçici vergi dönemi hangi ayları kapsar?",opts:["Ocak-Şubat-Mart","Nisan-Mayıs-Haziran","Temmuz-Ağustos-Eylül","Ekim-Kasım-Aralık"],ans:3},
+  {q:"Gelir vergisi beyannamesi genel olarak hangi ayda verilir?",opts:["Ocak","Mart","Haziran","Aralık"],ans:1},
+  {q:"KDV’de satışlardan doğan vergi hangi hesaptadır?",opts:["191","391","360","320"],ans:1},
+  {q:"KDV’de alışlardan doğan vergi hangi hesaptadır?",opts:["191","391","102","600"],ans:0},
+  {q:"Kurumlar vergisinde geçmiş yıl zararları ne yapılır?",opts:["Eklenir","Mahsup edilir","KDV’ye aktarılır","Silinir"],ans:1},
+  {q:"Aşağıdakilerden hangisi servet vergisidir?",opts:["KDV","Gelir Vergisi","MTV","Stopaj"],ans:2},
+  {q:"KDV beyannamesi genel olarak ne zaman verilir?",opts:["Takip eden ayın 28’i","Ayın 1’i","Yıl sonunda","3 ayda bir"],ans:0},
+  {q:"Muhtasar beyannamede brüt ücret üzerinden hesaplanan vergi nedir?",opts:["KDV","Stopaj","ÖTV","MTV"],ans:1},
+  {q:"Ticari bilanço kârı hangi beyannamede önemlidir?",opts:["Kurumlar Vergisi","KDV","MTV","Damga Vergisi"],ans:0},
+  {q:"Kanunen kabul edilmeyen giderin kısa adı nedir?",opts:["KDV","GMSİ","KKEG","GVK"],ans:2},
+  {q:"Geçici vergi yıl sonunda hangi vergiden mahsup edilir?",opts:["KDV","ÖTV","Gelir/Kurumlar Vergisi","Damga Vergisi"],ans:2},
+  {q:"Şirket kazancı üzerinden alınan vergi hangisidir?",opts:["Gelir Vergisi","Kurumlar Vergisi","KDV","MTV"],ans:1},
+  {q:"Gelir vergisinde oran yapısı genellikle nasıldır?",opts:["Sabit oranlı","Artan oranlı","Azalan oranlı","Oransız"],ans:1},
+  {q:"KDV’de devreden KDV hangi durumda oluşur?",opts:["391 > 191","191 > 391","Kâr oluşursa","Zarar oluşursa"],ans:1},
+  {q:"Muhtasar beyannamede kira stopajı hangi gruba girer?",opts:["Servet","Gelir","Harcama","ÖTV"],ans:1},
+  {q:"e-Beyanname sisteminde önce hangi bilgi seçilir?",opts:["Vergi dairesi","Dönem","KKEG","Ödeme tipi"],ans:1}
+];
+
+
+let done = JSON.parse(localStorage.getItem("vb_done")||"{}");
+
+function showSection(id,btn){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderExercise(ex){
+  const isDone=!!done[ex.id];
+  return `<div class="exercise ${isDone?'done':''}" id="ex-${ex.id}">
+    <div class="ex-head">
+      <div>
+        <div class="ex-title">${ex.title}</div>
+        <div class="ex-topic">${ex.topic}</div>
+      </div>
+      <button class="btn btn-light" onclick="markDone('${ex.id}')">${isDone?'Tamamlandı':'Tamamla'}</button>
+    </div>
+    <div class="ex-q">${ex.q}</div>
+    <div class="ex-actions">
+      <button class="btn btn-amber" onclick="toggleBox('${ex.id}','hint')">İpucu</button>
+      <button class="btn btn-blue" onclick="toggleBox('${ex.id}','work')">Çözüm Yolu</button>
+      <button class="btn btn-green" onclick="toggleBox('${ex.id}','answer')">Cevabı Göster</button>
+    </div>
+    <div class="reveal hint" id="${ex.id}-hint"><b>İpucu:</b> ${ex.hint}</div>
+    <div class="reveal work" id="${ex.id}-work"><b>Çözüm Yolu:</b> ${ex.work}</div>
+    <div class="reveal answer" id="${ex.id}-answer"><b>Cevap:</b> ${ex.answer}</div>
+  </div>`;
+}
+
+
+
+const sozlukQuestions=[
+  {q:"KDV hangi vergi grubundadır?",a:"harcama"},
+  {q:"Kurumlar Vergisi hangi vergi grubundadır?",a:"gelir"},
+  {q:"MTV hangi vergi grubundadır?",a:"servet"},
+  {q:"ÖTV hangi vergi grubundadır?",a:"harcama"},
+  {q:"Emlak Vergisi hangi vergi grubundadır?",a:"servet"},
+  {q:"Gelir Vergisi hangi vergi grubundadır?",a:"gelir"},
+  {q:"Muhtasar beyannamede bildirilen stopajlar hangi vergi grubuyla ilişkilidir?",a:"gelir"},
+  {q:"Kira geliri üzerinden alınan vergi hangi gruptadır?",a:"gelir"},
+  {q:"Akaryakıt üzerindeki ÖTV hangi vergi grubundadır?",a:"harcama"},
+  {q:"Veraset ve İntikal Vergisi hangi vergi grubundadır?",a:"servet"},
+  {q:"Cep telefonu alışındaki KDV hangi vergi grubundadır?",a:"harcama"},
+  {q:"Şirket kazancı üzerinden alınan vergi hangi gruptadır?",a:"gelir"},
+  {q:"Taşınmaz sahipliği nedeniyle ödenen vergi hangi gruptadır?",a:"servet"},
+  {q:"Mal teslimlerinde hesaplanan KDV hangi gruptadır?",a:"harcama"},
+  {q:"Şahıs işletmesi sahibinin yıllık kazancı hangi vergi grubundadır?",a:"gelir"}
+];
+
+
+function renderSozlukQuiz(){
+  const area=document.getElementById("sozlukQuiz");
+  if(!area)return;
+  area.innerHTML=sozlukQuestions.map((x,i)=>`
+    <div class="exercise">
+      <div class="ex-title">Sözlük Testi ${i+1}</div>
+      <div class="ex-q">${x.q}</div>
+      <div class="quiz-options">
+        <button class="btn" onclick="checkSozluk(this,'gelir','${x.a}')">Gelir Üzerinden</button>
+        <button class="btn" onclick="checkSozluk(this,'harcama','${x.a}')">Harcama Üzerinden</button>
+        <button class="btn" onclick="checkSozluk(this,'servet','${x.a}')">Servet Üzerinden</button>
+      </div>
+    </div>`).join("");
+}
+
+function checkSozluk(btn,sel,ans){
+  const box=btn.closest(".quiz-options");
+  box.querySelectorAll("button").forEach(b=>b.disabled=true);
+  if(sel===ans){
+    btn.classList.add("correct");
+  }else{
+    btn.classList.add("wrong");
+    const labels={gelir:"Gelir Üzerinden",harcama:"Harcama Üzerinden",servet:"Servet Üzerinden"};
+    [...box.querySelectorAll("button")].find(b=>b.textContent===labels[ans]).classList.add("correct");
+  }
+}
+
+
+function renderExercises(){
+  const map={vergi:"ex-vergi",kdv:"ex-kdv",muhtasar:"ex-muhtasar",kurumlar:"ex-kurumlar",gelir:"ex-gelir",gecici:"ex-gecici",all:"ex-all"};
+  Object.values(map).forEach(id=>document.getElementById(id).innerHTML="");
+  exercises.forEach(ex=>{
+    if(map[ex.sec]) document.getElementById(map[ex.sec]).innerHTML+=renderExercise(ex);
+    document.getElementById("ex-all").innerHTML+=renderExercise({...ex,id:"all-"+ex.id});
+  });
+  updateProgress();
+}
+
+function toggleBox(id,type){
+  const el=document.getElementById(`${id}-${type}`);
+  if(el) el.style.display=el.style.display==="block"?"none":"block";
+}
+
+function markDone(id){
+  done[id]=!done[id];
+  localStorage.setItem("vb_done",JSON.stringify(done));
+  renderExercises();
+}
+
+function updateProgress(){
+  const total=exercises.length;
+  const count=exercises.filter(e=>done[e.id]).length;
+  document.getElementById("progressText").textContent=`Tamamlanan alıştırma: ${count} / ${total}`;
+  document.getElementById("progressBar").style.width=(total?count/total*100:0)+"%";
+}
+
+function renderQuiz(){
+  const area=document.getElementById("quizArea");
+  area.innerHTML="";
+  quizzes.forEach((q,i)=>{
+    area.innerHTML+=`<div class="exercise">
+      <div class="ex-title">Test ${i+1}</div>
+      <div class="ex-q">${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o,idx)=>`<button class="btn" onclick="answerQuiz(this,${idx},${q.ans})">${String.fromCharCode(65+idx)}) ${o}</button>`).join("")}
+      </div>
+      <div class="result" id="quiz-result-${i}"></div>
+    </div>`;
+  });
+}
+
+function answerQuiz(btn,idx,ans){
+  const parent=btn.closest(".quiz-options");
+  parent.querySelectorAll("button").forEach(b=>b.disabled=true);
+  if(idx===ans){
+    btn.classList.add("correct");
+  }else{
+    btn.classList.add("wrong");
+    parent.querySelectorAll("button")[ans].classList.add("correct");
+  }
+}
+
+function resetProgress(){
+  if(confirm("Tamamlanan alıştırma işaretleri sıfırlansın mı?")){
+    done={};
+    localStorage.removeItem("vb_done");
+    renderExercises();
+  }
+}
+
+renderExercises();
+renderQuiz();
+renderSozlukQuiz();
+</script>
+</body>
+</html>
